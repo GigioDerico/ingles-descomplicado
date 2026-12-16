@@ -484,9 +484,13 @@ header .btn {
   border-color: var(--navy);
 }
 
+.method .card {
+  padding: 16px 18px;
+}
+
 .method .n {
   font-family: var(--font-anton), sans-serif;
-  font-size: 48px;
+  font-size: 36px;
   line-height: 1;
   color: var(--red);
 }

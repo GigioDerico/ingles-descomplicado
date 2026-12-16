@@ -205,65 +205,67 @@ export default async function ChallengePage() {
         </section>
 
         <section className="band">
-          <div className="wrap prof">
-            <PhotoFrame
-              url={launchConfig.media.teacherBioPhotoUrl}
-              alt={launchConfig.teacher.name}
-              tag={launchConfig.teacher.name}
-            />
-            <div>
-              <h2>Quem vai te acompanhar</h2>
-              <p className="lead">{launchConfig.teacher.bio}</p>
-              <p style={{ marginTop: 10 }}>{launchConfig.teacher.bioClosing}</p>
-              <div
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: 8,
-                  margin: '14px 0',
-                }}
-              >
-                {launchConfig.teacher.credentials.map((cred) => (
-                  <span
-                    key={cred}
-                    className="pill"
-                    style={{
-                      background: '#fff',
-                      color: 'var(--navy)',
-                      border: '2px solid var(--navy)',
-                    }}
-                  >
-                    {cred}
-                  </span>
-                ))}
-              </div>
-              <p className="muted" style={{ fontSize: 15 }}>
-                {launchConfig.teacher.fullName} · No Instagram,{' '}
-                <a
-                  href={launchConfig.teacher.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+          <div className="wrap">
+            <div className="prof">
+              <PhotoFrame
+                url={launchConfig.media.teacherBioPhotoUrl}
+                alt={launchConfig.teacher.name}
+                tag={launchConfig.teacher.name}
+              />
+              <div>
+                <h2>Quem vai te acompanhar</h2>
+                <p className="lead">{launchConfig.teacher.bio}</p>
+                <p style={{ marginTop: 10 }}>{launchConfig.teacher.bioClosing}</p>
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: 8,
+                    margin: '14px 0',
+                  }}
                 >
-                  {launchConfig.teacher.instagram}
-                </a>
-                .
-              </p>
-              <div className="grid method" style={{ marginTop: 20 }}>
-                <div className="card">
-                  <span className="n">1</span>
-                  <b>Base simples</b>A estrutura das frases, para começar a
-                  produzir sem travar.
+                  {launchConfig.teacher.credentials.map((cred) => (
+                    <span
+                      key={cred}
+                      className="pill"
+                      style={{
+                        background: '#fff',
+                        color: 'var(--navy)',
+                        border: '2px solid var(--navy)',
+                      }}
+                    >
+                      {cred}
+                    </span>
+                  ))}
                 </div>
-                <div className="card">
-                  <span className="n">2</span>
-                  <b>Inglês em ação</b>
-                  Treinos de fala e escrita com situações reais do dia a dia.
-                </div>
-                <div className="card">
-                  <span className="n">3</span>
-                  <b>Evolução contínua</b>
-                  Do básico ao avançado, com um caminho claro.
-                </div>
+                <p className="muted" style={{ fontSize: 15, marginBottom: 0 }}>
+                  {launchConfig.teacher.fullName} · No Instagram,{' '}
+                  <a
+                    href={launchConfig.teacher.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {launchConfig.teacher.instagram}
+                  </a>
+                  .
+                </p>
+              </div>
+            </div>
+            <div className="grid method" style={{ marginTop: 28 }}>
+              <div className="card">
+                <span className="n">1</span>
+                <b>Base simples</b>A estrutura das frases, para começar a
+                produzir sem travar.
+              </div>
+              <div className="card">
+                <span className="n">2</span>
+                <b>Inglês em ação</b>
+                Treinos de fala e escrita com situações reais do dia a dia.
+              </div>
+              <div className="card">
+                <span className="n">3</span>
+                <b>Evolução contínua</b>
+                Do básico ao avançado, com um caminho claro.
               </div>
             </div>
           </div>
