@@ -103,21 +103,21 @@ export const launchConfig = {
   challengeDays: [
     {
       day: 'Dia 1',
-      date: 'Seg, 25 de janeiro',
-      shortDate: 'Seg 25/jan',
-      title: 'A trava',
+      date: 'Seg, 14 de dezembro',
+      shortDate: 'Seg 14/dez',
+      title: 'How to introduce yourself in English? (Como se apresentar em inglês?)',
       description:
-        'Por que você entende inglês e não consegue falar, e qual é o primeiro passo para mudar isso.',
-      agendaTitle: 'A trava',
+        'Como se apresentar em inglês com naturalidade em reuniões, entrevistas e viagens, sem travar nas primeiras frases.',
+      agendaTitle: 'How to introduce yourself in English? (Como se apresentar em inglês?)',
     },
     {
       day: 'Dia 2',
-      date: 'Ter, 26 de janeiro',
-      shortDate: 'Ter 26/jan',
-      title: 'A estrutura',
+      date: 'Ter, 15 de dezembro',
+      shortDate: 'Ter 15/dez',
+      title: 'The WH questions (As perguntas com WH)',
       description:
-        'O jeito simples de montar frases em inglês sem traduzir palavra por palavra do português.',
-      agendaTitle: 'A estrutura',
+        'Como fazer e responder perguntas com What, Where, When, Who, Why e How no dia a dia sem traduzir palavra por palavra.',
+      agendaTitle: 'The WH questions (As perguntas com WH)',
     },
     {
       day: 'Dia 3',
