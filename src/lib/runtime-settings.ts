@@ -44,8 +44,12 @@ interface UpstashConfig {
 }
 
 function getUpstashConfig(): UpstashConfig | null {
-  const url = process.env.UPSTASH_REDIS_REST_URL?.trim().replace(/\/+$/, '');
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  const rawUrl =
+    process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+  const rawToken =
+    process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+  const url = rawUrl?.trim().replace(/\/+$/, '');
+  const token = rawToken?.trim();
   if (!url || !token) {
     return null;
   }
