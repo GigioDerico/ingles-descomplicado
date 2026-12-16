@@ -119,7 +119,9 @@ describe('Public pages: /links, /encerrado, /privacidade', () => {
       expect(html).toContain(
         'href="/?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=desafio_bio"'
       );
-      expect(html).toContain('Desafio gratuito · 25 a 29 de janeiro');
+      expect(html).toContain(
+        `Desafio gratuito · ${launchConfig.dates.challengeRange}`
+      );
       expect(html).toContain(
         'href="/matricula?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=conheca_curso"'
       );

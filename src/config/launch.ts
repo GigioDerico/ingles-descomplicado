@@ -85,8 +85,8 @@ export const launchConfig = {
       'Formado pelo CCAA · Certificado TOEIC · +23 anos destravando inglês para trabalho e viagens',
   },
   dates: {
-    challengeRange: '25 a 29 de janeiro',
-    challengeShort: '25 a 29 jan',
+    challengeRange: '14 a 18 de dezembro',
+    challengeShort: '14 a 18 dez',
     challengeTime: 'Às 19h, horário de Brasília',
     challengeWeekdays: 'Seg a sex',
     preLaunchWeek: 'semana de 18 a 24 de janeiro',
@@ -121,30 +121,34 @@ export const launchConfig = {
     },
     {
       day: 'Dia 3',
-      date: 'Qua, 27 de janeiro',
-      shortDate: 'Qua 27/jan',
-      title: 'A fala',
+      date: 'Qua, 16 de dezembro',
+      shortDate: 'Qua 16/dez',
+      title:
+        'English for travel: airport, hotel and transport (Inglês para viagem: aeroporto, hotel e transporte)',
       description:
-        'Treino guiado de pronúncia e resposta rápida, para a frase sair na hora certa.',
-      agendaTitle: 'A fala',
+        'As frases essenciais para se virar no aeroporto, fazer check-in no hotel e usar transporte em viagens internacionais.',
+      agendaTitle:
+        'English for travel: airport, hotel and transport (Inglês para viagem)',
     },
     {
       day: 'Dia 4',
-      date: 'Qui, 28 de janeiro',
-      shortDate: 'Qui 28/jan',
-      title: 'Situações reais',
+      date: 'Qui, 17 de dezembro',
+      shortDate: 'Qui 17/dez',
+      title: 'Restaurant and shopping (Como pedir comida, preço e tamanho)',
       description:
-        'Reunião, entrevista, aeroporto e hotel: as frases que resolvem cada cena.',
-      agendaTitle: 'Situações reais',
+        'Situações práticas de restaurante e compras: como pedir comida, perguntar preços e escolher tamanhos com confiança.',
+      agendaTitle: 'Restaurant and shopping (Como pedir comida, preço e tamanho)',
     },
     {
       day: 'Dia 5',
-      date: 'Sex, 29 de janeiro',
-      shortDate: 'Sex 29/jan',
-      title: 'O seu plano',
+      date: 'Sex, 18 de dezembro',
+      shortDate: 'Sex 18/dez',
+      title:
+        'Ending: CineTeach, Books & a class with CineTeach (Encerramento: CineTeach, livros e aula prática)',
       description:
-        'Como continuar evoluindo depois do desafio. No fim da live, o Luigi abre as matrículas da turma que começa em 15 de fevereiro.',
-      agendaTitle: 'O seu plano e a abertura da turma',
+        'Encerramento especial apresentando o CineTeach, livros recomendados e uma aula prática com CineTeach, além da abertura das matrículas da próxima turma.',
+      agendaTitle:
+        'Ending: CineTeach, Books & a class with CineTeach (Encerramento)',
       isLast: true,
     },
   ] satisfies ChallengeDay[],
