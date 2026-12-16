@@ -55,10 +55,16 @@ export async function POST(req: Request): Promise<Response> {
     const message = error instanceof Error ? error.message : 'Unknown error';
     console.error('[POST /api/admin/settings] Failed to save settings:', message);
 
+    const safeReason = message.includes('not configured')
+      ? 'Redis/Upstash não configurado nas variáveis da Vercel (UPSTASH_REDIS_REST_URL / KV_REST_API_URL). Verifique Storage e faça Redeploy.'
+      : message.startsWith('Upstash ')
+        ? `Falha ao comunicar com o Redis (${message}).`
+        : 'Não foi possível salvar as configurações no servidor.';
+
     return NextResponse.json(
       {
         ok: false,
-        error: 'Não foi possível salvar as configurações no servidor.',
+        error: safeReason,
       },
       { status: 500 }
     );

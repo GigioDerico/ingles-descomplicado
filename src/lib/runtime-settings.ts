@@ -50,10 +50,26 @@ function getUpstashConfig(): UpstashConfig | null {
     process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
   const url = rawUrl?.trim().replace(/\/+$/, '');
   const token = rawToken?.trim();
-  if (!url || !token) {
-    return null;
+  if (url && token) {
+    return { url, token };
   }
-  return { url, token };
+
+  const redisUrl = (process.env.REDIS_URL || process.env.KV_URL)?.trim();
+  if (redisUrl) {
+    try {
+      const parsed = new URL(redisUrl);
+      if (parsed.hostname.endsWith('.upstash.io') && parsed.password) {
+        return {
+          url: `https://${parsed.hostname}`,
+          token: decodeURIComponent(parsed.password),
+        };
+      }
+    } catch {
+      return null;
+    }
+  }
+
+  return null;
 }
 
 function mergeWithDefaults(raw: unknown): RuntimeSettings {
