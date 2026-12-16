@@ -12,6 +12,8 @@ type ResolvedMedia =
   | { kind: 'video'; src: string }
   | null;
 
+const DIRECT_VIDEO_EXT_RE = /\.(mp4|webm|ogg)(\?.*)?$/i;
+
 function resolveVideoMedia(rawUrl: string | null): ResolvedMedia {
   if (!rawUrl) {
     return null;
@@ -21,7 +23,11 @@ function resolveVideoMedia(rawUrl: string | null): ResolvedMedia {
     return null;
   }
 
-  if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(trimmed)) {
+  if (
+    trimmed.startsWith('/') &&
+    !trimmed.startsWith('//') &&
+    DIRECT_VIDEO_EXT_RE.test(trimmed)
+  ) {
     return { kind: 'video', src: trimmed };
   }
 
@@ -29,6 +35,10 @@ function resolveVideoMedia(rawUrl: string | null): ResolvedMedia {
     const parsed = new URL(trimmed);
     if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
       return null;
+    }
+
+    if (DIRECT_VIDEO_EXT_RE.test(parsed.pathname)) {
+      return { kind: 'video', src: trimmed };
     }
 
     const host = parsed.hostname.toLowerCase();

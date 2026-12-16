@@ -39,7 +39,6 @@ export function CookieBanner() {
   return (
     <aside
       className={styles.banner}
-      role="region"
       aria-label="Preferências de cookies"
     >
       <p className={styles.text}>

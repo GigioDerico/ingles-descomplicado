@@ -62,6 +62,7 @@ describe('analytics', () => {
   });
 
   afterEach(() => {
+    vi.unstubAllEnvs();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
@@ -199,5 +200,100 @@ describe('analytics', () => {
       medium: 'bio',
       campaign: 'jan2027',
     });
+  });
+
+  it('does not write purchase session guard if gtag is unavailable and GA4 ID is absent', () => {
+    vi.stubEnv('NEXT_PUBLIC_GA4_ID', '');
+    vi.stubGlobal('window', {
+      localStorage: localStorageMock,
+      sessionStorage: sessionStorageMock,
+      dispatchEvent: dispatchEventMock,
+    });
+    setAnalyticsConsent('accepted');
+
+    const params = new URLSearchParams('transaction_id=kw-retry&value=1182');
+    trackWelcomePurchase(params, 1182);
+
+    expect(
+      sessionStorageMock.getItem(`${PURCHASE_GUARD_PREFIX}kw-retry`)
+    ).toBeNull();
+
+    // Once gtag becomes available, retry succeeds and sets guard
+    const lateWindow = globalThis.window as Window;
+    lateWindow.gtag = gtagMock;
+    trackWelcomePurchase(params, 1182);
+
+    expect(gtagMock).toHaveBeenCalledTimes(1);
+    expect(gtagMock).toHaveBeenCalledWith('event', 'purchase', {
+      transaction_id: 'kw-retry',
+      value: 1182,
+      currency: 'BRL',
+    });
+    expect(
+      sessionStorageMock.getItem(`${PURCHASE_GUARD_PREFIX}kw-retry`)
+    ).toBe('1');
+  });
+
+  it('queues welcome purchase via dataLayer/gtag stub when NEXT_PUBLIC_GA4_ID is set before gtag.js loads', () => {
+    vi.stubEnv('NEXT_PUBLIC_GA4_ID', 'G-TEST12345');
+    vi.stubGlobal('window', {
+      localStorage: localStorageMock,
+      sessionStorage: sessionStorageMock,
+      dispatchEvent: dispatchEventMock,
+    });
+    setAnalyticsConsent('accepted');
+
+    const params = new URLSearchParams('transaction_id=kw-mount&value=1182');
+    trackWelcomePurchase(params, 1182);
+
+    const win = globalThis.window as Window;
+    expect(typeof win.gtag).toBe('function');
+    expect(Array.isArray(win.dataLayer)).toBe(true);
+    expect(win.dataLayer).toHaveLength(1);
+    expect(Array.from(win.dataLayer![0] as ArrayLike<unknown>)).toEqual([
+      'event',
+      'purchase',
+      {
+        transaction_id: 'kw-mount',
+        value: 1182,
+        currency: 'BRL',
+      },
+    ]);
+    expect(
+      sessionStorageMock.getItem(`${PURCHASE_GUARD_PREFIX}kw-mount`)
+    ).toBe('1');
+
+    // Reload with same transaction_id must not queue a duplicate purchase
+    trackWelcomePurchase(params, 1182);
+    expect(win.dataLayer).toHaveLength(1);
+  });
+
+  it('queues trackEvent into fbq and dataLayer stubs when IDs are set before scripts execute', () => {
+    vi.stubEnv('NEXT_PUBLIC_GA4_ID', 'G-TEST12345');
+    vi.stubEnv('NEXT_PUBLIC_META_PIXEL_ID', '123456789');
+    vi.stubGlobal('window', {
+      localStorage: localStorageMock,
+      sessionStorage: sessionStorageMock,
+      dispatchEvent: dispatchEventMock,
+    });
+    setAnalyticsConsent('accepted');
+
+    trackEvent('ViewContent', { content_name: 'Turma Básico 1' });
+
+    const win = globalThis.window as Window;
+    expect(typeof win.gtag).toBe('function');
+    expect(typeof win.fbq).toBe('function');
+    expect(win.dataLayer).toHaveLength(1);
+    expect(Array.from(win.dataLayer![0] as ArrayLike<unknown>)).toEqual([
+      'event',
+      'view_item',
+      { content_name: 'Turma Básico 1' },
+    ]);
+    expect(win.fbq?.queue).toHaveLength(1);
+    expect(Array.from(win.fbq!.queue![0] as ArrayLike<unknown>)).toEqual([
+      'track',
+      'ViewContent',
+      { content_name: 'Turma Básico 1' },
+    ]);
   });
 });

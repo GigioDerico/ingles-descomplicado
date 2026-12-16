@@ -8,12 +8,19 @@ export const CONSENT_CHANGE_EVENT = 'id-consent-change';
 
 export type ConsentState = 'accepted' | 'rejected' | null;
 
-type FbqFn = (...args: unknown[]) => void;
+type FbqFn = ((...args: unknown[]) => void) & {
+  callMethod?: (...args: unknown[]) => void;
+  queue?: unknown[];
+  push?: FbqFn;
+  loaded?: boolean;
+  version?: string;
+};
 type GtagFn = (...args: unknown[]) => void;
 
 declare global {
   interface Window {
     fbq?: FbqFn;
+    _fbq?: FbqFn;
     gtag?: GtagFn;
     dataLayer?: unknown[];
   }
@@ -169,6 +176,46 @@ export function persistUtmsFromSearch(search: string): UtmParams {
 }
 
 /**
+ * Synchronously initializes gtag/fbq queue stubs when analytics consent is
+ * granted and tracking IDs are configured, preventing mount-time event drops
+ * before <Script strategy="afterInteractive"> executes.
+ */
+function ensureAnalyticsQueues(): void {
+  if (typeof window === 'undefined' || !hasAnalyticsConsent()) {
+    return;
+  }
+
+  const ga4Id = process.env.NEXT_PUBLIC_GA4_ID?.trim();
+  if (ga4Id && typeof window.gtag !== 'function') {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() {
+      // gtag.js expects an Arguments object pushed onto window.dataLayer
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer?.push(arguments);
+    };
+  }
+
+  const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim();
+  if (metaPixelId && typeof window.fbq !== 'function') {
+    const fbqStub: FbqFn = (...args: unknown[]) => {
+      if (fbqStub.callMethod) {
+        fbqStub.callMethod(...args);
+      } else {
+        fbqStub.queue?.push(args);
+      }
+    };
+    fbqStub.push = fbqStub;
+    fbqStub.loaded = true;
+    fbqStub.version = '2.0';
+    fbqStub.queue = [];
+    window.fbq = fbqStub;
+    if (!window._fbq) {
+      window._fbq = fbqStub;
+    }
+  }
+}
+
+/**
  * Fires Meta Pixel and GA4 tracking events only after explicit cookie consent.
  */
 export function trackEvent(
@@ -178,6 +225,7 @@ export function trackEvent(
   if (typeof window === 'undefined' || !hasAnalyticsConsent()) {
     return;
   }
+  ensureAnalyticsQueues();
   window.fbq?.('track', name, params);
   window.gtag?.('event', toGaEventName(name), params);
 }
@@ -203,7 +251,8 @@ export function trackWelcomePurchase(
   if (readStorageItem('session', guardKey)) {
     return;
   }
-  writeStorageItem('session', guardKey, '1');
+
+  ensureAnalyticsQueues();
 
   const rawValue = searchParams.get('value');
   const numericValue =
@@ -213,18 +262,30 @@ export function trackWelcomePurchase(
       ? numericValue
       : defaultValue;
 
-  window.gtag?.('event', 'purchase', {
-    transaction_id: orderId,
-    value,
-    currency: 'BRL',
-  });
+  let dispatched = false;
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'purchase', {
+      transaction_id: orderId,
+      value,
+      currency: 'BRL',
+    });
+    dispatched = true;
+  }
 
-  if (launchConfig.analytics.fireMetaPurchaseOnWelcome) {
-    window.fbq?.(
+  if (
+    launchConfig.analytics.fireMetaPurchaseOnWelcome &&
+    typeof window.fbq === 'function'
+  ) {
+    window.fbq(
       'track',
       'Purchase',
       { value, currency: 'BRL' },
       { eventID: orderId }
     );
+    dispatched = true;
+  }
+
+  if (dispatched) {
+    writeStorageItem('session', guardKey, '1');
   }
 }
