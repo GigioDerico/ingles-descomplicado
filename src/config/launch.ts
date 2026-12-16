@@ -1,0 +1,357 @@
+export type LaunchPhase = 'desafio' | 'matricula' | 'encerrado';
+
+export interface RuntimeSettings {
+  launchPhase: LaunchPhase;
+  showPriceOnChallenge: boolean;
+  allowCheckoutDuringChallenge: boolean;
+  redirectEnrollmentWhenClosed: boolean;
+  filledSeats: number | null;
+  totalSeats: number;
+  challengeWhatsappGroup: string;
+  cohortWhatsappGroup: string;
+  supportWhatsapp: string;
+  kiwifyCheckoutUrl: string;
+  showReviewBar: boolean;
+}
+
+export interface ChallengeDay {
+  day: string;
+  date: string;
+  shortDate: string;
+  title: string;
+  description: string;
+  agendaTitle: string;
+  isLast?: boolean;
+}
+
+export interface LevelCard {
+  id: string;
+  color: string;
+  name: string;
+  subtitle: string;
+  topics: string[];
+  badge?: string;
+  highlighted?: boolean;
+}
+
+export interface Testimonial {
+  id: string;
+  name: string;
+  role: string;
+  city: string;
+  quote: string;
+  avatarUrl?: string | null;
+  videoUrl?: string | null;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string | null;
+  priceHiddenAnswer?: string;
+}
+
+export interface TimelineResults {
+  days30: string;
+  days90: string;
+  days180: string;
+}
+
+export const launchConfig = {
+  brand: {
+    name: 'Inglês Descomplicado',
+    copyright: '© 2027 Inglês Descomplicado · Prof. Luigi',
+    siteTitle: 'Inglês Descomplicado · Prof. Luigi',
+    siteDescription:
+      'Desafio gratuito ao vivo de 5 dias e turma ao vivo de inglês para trabalho, viagens e confiança ao falar, com o Prof. Luigi.',
+  },
+  teacher: {
+    name: 'Prof. Luigi',
+    instagram: '@cursoinglesdescomplicado',
+    instagramUrl: 'https://instagram.com/cursoinglesdescomplicado',
+    experience: '+23 anos ensinando',
+    bio: 'O Prof. Luigi ensina inglês há mais de 23 anos, sempre para adultos que precisam do idioma no trabalho e em viagens. A aula dele é clara, prática e sem “gramática acadêmica”: você aprende a falar e escrever, não apenas a entender.',
+    shortBio: 'Destravo seu inglês para trabalho e viagens · 23 anos ensinando adultos',
+  },
+  dates: {
+    challengeRange: '25 a 29 de janeiro',
+    challengeShort: '25 a 29 jan',
+    challengeTime: 'Às 19h, horário de Brasília',
+    challengeWeekdays: 'Seg a sex',
+    preLaunchWeek: 'semana de 18 a 24 de janeiro',
+    enrollmentOpen: '29 jan',
+    enrollmentOpenFull: '29 de janeiro',
+    enrollmentDeadline: '4 fev · 23h59',
+    enrollmentDeadlineFull: '4 de fevereiro, 23h59',
+    cohortWelcome: '13 e 14 fev',
+    cohortStart: '15 fev',
+    cohortStartFull: '15 de fevereiro',
+    cohortStartWeekday: 'segunda-feira, 15 de fevereiro',
+    nextCohort: 'depois da Páscoa',
+  },
+  challengeDays: [
+    {
+      day: 'Dia 1',
+      date: 'Seg, 25 de janeiro',
+      shortDate: 'Seg 25/jan',
+      title: 'A trava',
+      description:
+        'Por que você entende inglês e não consegue falar, e qual é o primeiro passo para mudar isso.',
+      agendaTitle: 'A trava',
+    },
+    {
+      day: 'Dia 2',
+      date: 'Ter, 26 de janeiro',
+      shortDate: 'Ter 26/jan',
+      title: 'A estrutura',
+      description:
+        'O jeito simples de montar frases em inglês sem traduzir palavra por palavra do português.',
+      agendaTitle: 'A estrutura',
+    },
+    {
+      day: 'Dia 3',
+      date: 'Qua, 27 de janeiro',
+      shortDate: 'Qua 27/jan',
+      title: 'A fala',
+      description:
+        'Treino guiado de pronúncia e resposta rápida, para a frase sair na hora certa.',
+      agendaTitle: 'A fala',
+    },
+    {
+      day: 'Dia 4',
+      date: 'Qui, 28 de janeiro',
+      shortDate: 'Qui 28/jan',
+      title: 'Situações reais',
+      description:
+        'Reunião, entrevista, aeroporto e hotel: as frases que resolvem cada cena.',
+      agendaTitle: 'Situações reais',
+    },
+    {
+      day: 'Dia 5',
+      date: 'Sex, 29 de janeiro',
+      shortDate: 'Sex 29/jan',
+      title: 'O seu plano',
+      description:
+        'Como continuar evoluindo depois do desafio. No fim da live, o Luigi abre as matrículas da turma que começa em 15 de fevereiro.',
+      agendaTitle: 'O seu plano e a abertura da turma',
+      isLast: true,
+    },
+  ] satisfies ChallengeDay[],
+  levels: [
+    {
+      id: 'basico',
+      color: '#1FA971',
+      name: 'Básico',
+      subtitle: 'Fundação e destravamento',
+      topics: [
+        'Verb to be',
+        'Present Continuous',
+        'Frases rápidas: perguntar, responder, negar',
+      ],
+      badge: 'Turma aberta agora',
+      highlighted: true,
+    },
+    {
+      id: 'intermediario',
+      color: '#1F4FD8',
+      name: 'Intermediário',
+      subtitle: 'Rotina, clareza e comunicação',
+      topics: [
+        'Simple Present e Simple Past',
+        'Perguntas e negativas com do, does e did',
+        'Vocabulário para trabalho e viagens',
+      ],
+      highlighted: false,
+    },
+    {
+      id: 'avancado',
+      color: '#FFC83D',
+      name: 'Avançado',
+      subtitle: 'Fluência funcional e refinamento',
+      topics: [
+        'Estruturas avançadas, sem complicar',
+        'Speaking: reuniões e apresentações',
+        'Writing: e-mails e textos com clareza',
+      ],
+      highlighted: false,
+    },
+    {
+      id: 'certificacao',
+      color: '#0B1B3F',
+      name: 'Certificação',
+      subtitle: 'Trilha TOEIC, TOEFL e IELTS',
+      topics: [
+        'Plano de estudo e rotina',
+        'Simulados e mapa de evolução',
+        'Estratégia por objetivo',
+      ],
+      highlighted: false,
+    },
+  ] satisfies LevelCard[],
+  offer: {
+    cohortName: 'Turma Básico 1',
+    durationMonths: 6,
+    priceNumeric: 1182,
+    priceFormatted: 'R$ 1.182',
+    monthlyEquivalent: 'R$ 197',
+    installmentText: null as string | null,
+    paymentMethodsNote: null as string | null,
+    recordingPolicy: null as string | null,
+    classSchedule: null as string | null,
+    livePlatform: null as string | null,
+    bonuses: null as string | null,
+    guarantee: null as string | null,
+    certificate: null as string | null,
+    timelineResults: null as TimelineResults | null,
+    filledSeats: null as number | null,
+    totalSeats: 30,
+  },
+  links: {
+    challengeWhatsappGroup: '',
+    cohortWhatsappGroup: '',
+    supportWhatsapp: '',
+    supportWhatsappNumber: null as string | null,
+    kiwifyCheckoutUrl: '',
+    freeClassUrl: null as string | null,
+  },
+  media: {
+    teacherHeroPhotoUrl: null as string | null,
+    teacherBioPhotoUrl: null as string | null,
+    teacherAvatarUrl: null as string | null,
+    welcomeVideoUrl: null as string | null,
+    enrollmentVideoUrl: null as string | null,
+    studentAreaVideoUrl: null as string | null,
+    postPurchaseVideoUrl: null as string | null,
+  },
+  testimonials: {
+    challenge: [] as Testimonial[],
+    enrollment: [] as Testimonial[],
+  },
+  faqs: {
+    challenge: [
+      {
+        question: 'O desafio é gratuito mesmo?',
+        answer:
+          'Sim. As cinco lives e o grupo do WhatsApp são gratuitos. No último dia, o Luigi apresenta a turma paga, e você decide se quer entrar.',
+      },
+      {
+        question: 'Preciso ter algum nível de inglês?',
+        answer:
+          'Não. O desafio é para quem está no básico ou travou nele. Se você já está num nível mais avançado, também aproveita, e avisamos quando abrir a turma do seu nível.',
+      },
+      {
+        question: 'Em que horário são as lives?',
+        answer:
+          'Às 19h, horário de Brasília, de segunda a sexta. Cada live tem de 30 a 40 minutos.',
+      },
+      {
+        question: 'Onde as lives acontecem?',
+        answer: 'O link de cada live chega no grupo do WhatsApp.',
+      },
+      {
+        question: 'E se eu perder uma live?',
+        answer: null,
+      },
+      {
+        question: 'Como é a tarefa de cada dia?',
+        answer:
+          'Depois de cada live, você grava um áudio curto no grupo praticando o que viu na aula.',
+      },
+      {
+        question: 'Vou receber mensagens demais?',
+        answer:
+          'Você recebe os lembretes do desafio e o aviso da abertura da turma. Pode sair do grupo quando quiser.',
+      },
+      {
+        question: 'Quando abre a turma e quanto custa?',
+        answer:
+          'As matrículas abrem no fim da live de 29 de janeiro, com condição especial até 4 de fevereiro às 23h59. A turma de Básico 1 começa em 15 de fevereiro e dura 6 meses, por R$ 1.182, em até 12x no cartão.',
+        priceHiddenAnswer:
+          'As matrículas abrem no fim da live de 29 de janeiro, com condição especial até 4 de fevereiro às 23h59. Os valores e a condição especial serão apresentados na live do Dia 5.',
+      },
+    ] satisfies FaqItem[],
+    enrollment: [
+      {
+        question: 'Quanto tempo por dia eu preciso?',
+        answer: null,
+      },
+      {
+        question: 'Preciso ter algum nível?',
+        answer:
+          'Esta turma é de Básico 1, para quem nunca estudou ou travou no começo. Se você já está em outro nível, entre na lista de espera da sua turma. Na dúvida, o Luigi indica o seu nível pelo WhatsApp.',
+      },
+      {
+        question: 'Por quanto tempo tenho acesso?',
+        answer: 'A turma dura 6 meses, de 15 de fevereiro em diante.',
+      },
+      {
+        question: 'Tem certificado?',
+        answer: null,
+      },
+      {
+        question: 'Como funcionam as aulas ao vivo?',
+        answer: 'As aulas são ao vivo, em turma, com o Luigi.',
+      },
+      {
+        question: 'Quais são as formas de pagamento?',
+        answer: 'Pela Kiwify, no cartão em até 12x.',
+      },
+      {
+        question: 'Como funciona o suporte?',
+        answer: 'Você tem o grupo da turma no WhatsApp para dúvidas entre as aulas.',
+      },
+      {
+        question: 'Como peço reembolso?',
+        answer: null,
+      },
+    ] satisfies FaqItem[],
+  },
+  legal: {
+    controllerName: null as string | null,
+    documentId: null as string | null,
+    contactEmail: null as string | null,
+    updatedAt: null as string | null,
+    paymentPlatformName: 'Kiwify' as string | null,
+    servicesList: null as string | null,
+    retentionPeriod: null as string | null,
+  },
+  flags: {
+    showPriceOnChallenge: false,
+    allowCheckoutDuringChallenge: false,
+    redirectEnrollmentWhenClosed: true,
+  },
+  analytics: {
+    fireMetaPurchaseOnWelcome: false,
+  },
+} as const;
+
+const VALID_LAUNCH_PHASES: readonly LaunchPhase[] = [
+  'desafio',
+  'matricula',
+  'encerrado',
+];
+
+function parseLaunchPhase(value: string | undefined): LaunchPhase {
+  if (value && (VALID_LAUNCH_PHASES as readonly string[]).includes(value)) {
+    return value as LaunchPhase;
+  }
+  return 'desafio';
+}
+
+/**
+ * Returns default runtime settings derived from environment variables and launchConfig.
+ */
+export function getDefaultRuntimeSettings(): RuntimeSettings {
+  return {
+    launchPhase: parseLaunchPhase(process.env.NEXT_PUBLIC_LAUNCH_PHASE),
+    showPriceOnChallenge: launchConfig.flags.showPriceOnChallenge,
+    allowCheckoutDuringChallenge: launchConfig.flags.allowCheckoutDuringChallenge,
+    redirectEnrollmentWhenClosed: launchConfig.flags.redirectEnrollmentWhenClosed,
+    filledSeats: launchConfig.offer.filledSeats,
+    totalSeats: launchConfig.offer.totalSeats,
+    challengeWhatsappGroup: launchConfig.links.challengeWhatsappGroup,
+    cohortWhatsappGroup: launchConfig.links.cohortWhatsappGroup,
+    supportWhatsapp: launchConfig.links.supportWhatsapp,
+    kiwifyCheckoutUrl: launchConfig.links.kiwifyCheckoutUrl,
+    showReviewBar: process.env.NEXT_PUBLIC_SHOW_REVIEW_BAR === 'true',
+  };
+}
