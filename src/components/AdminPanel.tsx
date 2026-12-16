@@ -17,6 +17,16 @@ const PHASE_OPTIONS: Array<{ value: LaunchPhase; label: string }> = [
   { value: 'encerrado', label: 'Encerrado (lista de espera)' },
 ];
 
+const FUNNEL_PAGES = [
+  { href: '/', label: '1. Inscrição no desafio', path: '/' },
+  { href: '/obrigado', label: '2. Obrigado', path: '/obrigado' },
+  { href: '/matricula', label: '3. Matrícula', path: '/matricula' },
+  { href: '/boas-vindas', label: '4. Boas-vindas', path: '/boas-vindas' },
+  { href: '/encerrado', label: '5. Matrículas encerradas', path: '/encerrado' },
+  { href: '/links', label: '6. Links da bio', path: '/links' },
+  { href: '/privacidade', label: '7. Privacidade (LGPD)', path: '/privacidade' },
+] as const;
+
 function AdminLoginView({ adminConfigured }: { adminConfigured: boolean }) {
   const router = useRouter();
   const [password, setPassword] = useState('');
@@ -289,6 +299,26 @@ function AdminSettingsView({
           >
             {loggingOut ? 'Saindo...' : 'Sair'}
           </button>
+        </div>
+
+        <div className={`card ${styles.panelCard}`} style={{ marginBottom: 20 }}>
+          <section className={styles.section}>
+            <h2 className={styles.sectionTitle}>Páginas do funil</h2>
+            <div className={styles.pagesGrid}>
+              {FUNNEL_PAGES.map((page) => (
+                <a
+                  key={page.href}
+                  href={page.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.pageLink}
+                >
+                  <span>{page.label}</span>
+                  <small>{page.path}</small>
+                </a>
+              ))}
+            </div>
+          </section>
         </div>
 
         <div className={`card ${styles.panelCard}`}>

@@ -216,3 +216,39 @@
     transition: none;
   }
 }
+
+.pagesGrid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+}
+
+.pageLink {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 2px solid var(--navy);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--navy);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.pageLink small {
+  color: var(--gray);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.pageLink:hover {
+  background: var(--yel);
+}
+
+.pageLink:focus-visible {
+  outline: 3px solid #FFC83D;
+  outline-offset: 3px;
+}
