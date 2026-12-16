@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lançamento Inglês Descomplicado</title>
+<meta name="claude:search" content="Rascunho das sete páginas de lançamento de um curso de inglês com aulas ao vivo: inscrição num desafio gratuito de 5 dias, obrigado, matrícula da turma, boas-vindas pós-compra, matrículas encerradas, links da bio e política de privacidade. Uma barra amarela no topo troca de página. Visual azul-marinho, vermelho e amarelo marca-texto, com itens pendentes marcados. Funil de lançamento, landing pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#0B1B3F;--red:#D72638;--red2:#8E1424;--blue:#1F4FD8;--yel:#FFC83D;--grn:#1FA971;--paper:#F6F3EC;--gray:#5B6784}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--navy);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(20px,4vw)}
+.band{padding-block:clamp(44px,6vw,80px)}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;margin:0}
+h1{font-size:clamp(46px,7.4vw,88px)}
+h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:18px}
+h3{font-size:24px}
+p{margin:0 0 12px}
+.mark{background:var(--yel);color:var(--navy);padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hand{font-family:Caveat,cursive;font-weight:700}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:52ch}
+.muted{color:var(--gray)}
+.pill{display:inline-block;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 28px;border-radius:999px;font:800 17px Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--red);color:#fff;box-shadow:0 4px 0 var(--red2)}
+.btn:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--red2);color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.wa{background:var(--grn);box-shadow:0 4px 0 #11704A}
+.wa:hover{box-shadow:0 2px 0 #11704A}
+.wa i{width:12px;height:12px;border-radius:50%;background:#fff}
+.card{background:#fff;border:2px solid var(--navy);border-radius:16px;padding:22px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.pend{display:inline-block;background:#FFF4D1;border:2px dashed #B98A00;color:#5a4300;font:700 14px/1.35 Figtree,sans-serif;padding:3px 10px;border-radius:8px;text-transform:none;letter-spacing:0;vertical-align:middle}
+.pend::before{content:"Pendente: "}
+
+/* barra de revisão */
+.review{background:var(--yel);color:var(--navy);font-weight:700;font-size:15px;padding:10px 0}
+.review .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
+
+/* topo */
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5;border-bottom:3px solid var(--red)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.logo{font-family:Anton,sans-serif;text-transform:uppercase;font-size:22px;letter-spacing:.01em;color:#fff;text-decoration:none}
+.logo span{color:var(--yel)}
+header .btn{min-height:44px;padding:10px 18px;font-size:15px;box-shadow:none;border:2px solid #fff}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:var(--red);opacity:.92}
+.hero .wrap{position:relative;z-index:1;display:grid;gap:40px;align-items:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.hero h1{margin:18px 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
+.chips span{border:2px solid rgba(255,255,255,.55);border-radius:999px;padding:5px 14px;font-weight:700;font-size:15px}
+.small{font-size:14px;opacity:.85;margin-top:12px}
+.photo{position:relative;justify-self:center;width:min(100%,400px);aspect-ratio:4/5;border:4px solid #fff;border-radius:22px;background:repeating-linear-gradient(135deg,#1c2f63 0 14px,#142652 14px 28px);display:flex;align-items:flex-end;padding:18px}
+.photo .cap{font-size:14px;background:var(--navy);padding:6px 10px;border-radius:8px}
+.photo .tag{position:absolute;top:22px;left:-16px;font-size:30px;background:var(--yel);color:var(--navy);padding:0 16px;transform:rotate(-4deg)}
+.ticket{position:absolute;right:-12px;bottom:-22px;background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:16px;padding:14px 18px;box-shadow:6px 6px 0 var(--yel);max-width:230px}
+.ticket b{font-family:Anton,sans-serif;font-weight:400;font-size:28px;line-height:1;text-transform:uppercase;display:block}
+.ticket small{display:block;font-size:14px;margin-top:4px}
+
+/* dor */
+.scene b{display:block;font-size:20px;margin-bottom:6px}
+.fix{margin-top:28px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:#fff;border:2px solid var(--navy);border-radius:24px;padding:22px 26px;box-shadow:6px 6px 0 var(--red)}
+.fix p{margin:0;font-size:20px;font-weight:800;max-width:34ch}
+.fix .hand{font-size:clamp(28px,3.4vw,38px);line-height:1.15}
+.fix s{color:var(--red)}
+.fix em{font-style:normal;color:var(--blue)}
+
+/* programação */
+.days{display:grid;gap:12px}
+.day{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start;background:#fff;border:2px solid var(--navy);border-radius:16px;padding:18px 22px}
+.day .n{font-family:Anton,sans-serif;font-size:44px;line-height:1;color:var(--red)}
+.day .d{font-size:14px;font-weight:700;color:var(--gray)}
+.day h3{margin-bottom:6px}
+.day p{margin:0}
+.day.last{background:var(--navy);color:#fff;box-shadow:6px 6px 0 var(--yel)}
+.day.last .n{color:var(--yel)}
+.day.last .d{color:#cfd6ea}
+@media(max-width:560px){.day{grid-template-columns:1fr;gap:6px}.day .n{font-size:36px}}
+
+/* passos */
+.steps{counter-reset:s}
+.step b{display:block;font-size:20px;margin:8px 0 6px}
+.step .num{font-family:Anton,sans-serif;font-size:52px;line-height:1;color:var(--red)}
+.info{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 24px;font-weight:700}
+
+/* professor */
+.prof{display:grid;gap:32px;align-items:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.prof .photo{width:min(100%,340px);border-color:var(--navy)}
+.method .n{font-family:Anton,sans-serif;font-size:48px;line-height:1;color:var(--red)}
+.method b{display:block;font-size:19px}
+
+/* depoimentos */
+.quote .stars{color:var(--yel);-webkit-text-stroke:1px var(--navy);font-size:22px;letter-spacing:2px}
+.quote p{font-size:17px;margin:8px 0 14px}
+.who{display:flex;gap:12px;align-items:center}
+.who i{width:48px;height:48px;border-radius:50%;border:2px solid var(--navy);background:repeating-linear-gradient(135deg,#d9d4c6 0 6px,#e9e5d9 6px 12px);flex:none}
+
+/* turma */
+.offer{background:var(--navy);color:#fff}
+.offer .wrap{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
+.offer ul{padding-left:20px;margin:0 0 16px;line-height:1.75}
+.box{background:#13275a;border:3px solid var(--yel);border-radius:24px;padding:26px}
+.box dl{margin:0;display:grid;gap:14px}
+.box dt{font-weight:800;color:var(--yel);font-size:15px}
+.box dd{margin:2px 0 0}
+.cal{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.cal div{background:#fff;color:var(--navy);border-radius:14px;padding:10px 14px;border:2px solid #fff;min-width:118px}
+.cal b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:26px;line-height:1.05;text-transform:uppercase}
+.cal small{font-size:14px;font-weight:700}
+
+/* formulário */
+.form-band .wrap{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:center}
+form{background:#fff;border:2px solid var(--navy);border-radius:24px;padding:26px;display:grid;gap:14px;box-shadow:8px 8px 0 var(--red)}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input,select{font:16px Figtree,sans-serif;color:var(--navy);min-height:50px;border:2px solid var(--navy);border-radius:12px;padding:0 14px;background:#fff;width:100%}
+input[aria-invalid=true]{border-color:var(--red);box-shadow:0 0 0 3px #f6c9ce}
+.err{color:var(--red);font-weight:700;font-size:14px;min-height:0}
+.legal{font-size:13px;color:var(--gray);margin:0}
+.done{display:none;background:#E8F7EF;border:2px solid var(--grn);border-radius:16px;padding:18px}
+.done b{display:block;font-size:19px;margin-bottom:4px}
+form.sent .done{display:block}
+form.sent .fields{display:none}
+.fields{display:grid;gap:14px}
+
+/* faq */
+details{background:#fff;border:2px solid var(--navy);border-radius:14px;margin-bottom:10px}
+summary{cursor:pointer;list-style:none;padding:16px 20px;font-weight:800;display:flex;justify-content:space-between;gap:12px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--red);font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}
+details div{padding:0 20px 16px;background:#FFF4D1;border-radius:0 0 12px 12px;padding-top:14px}
+.faq{max-width:820px}
+
+/* final */
+.final{background:var(--red);color:#fff;text-align:center}
+.final h2{margin-bottom:12px}
+.final .btn{background:#fff;color:var(--red);box-shadow:0 4px 0 var(--red2)}
+.final .btn:hover{color:var(--red)}
+footer{background:var(--navy);color:#cfd6ea;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:#fff}
+
+/* pendências (só rascunho) */
+.todo{background:#fff;border-top:3px dashed #B98A00}
+.todo ol{margin:0;padding-left:22px;display:grid;gap:8px;max-width:78ch}
+
+/* navegação do rascunho */
+.review .pages{display:flex;flex-wrap:wrap;gap:4px 14px}
+.review .pages a{color:var(--navy);font-weight:800}
+.review .pages a[aria-current]{text-decoration:none;background:var(--navy);color:#fff;padding:0 8px;border-radius:6px}
+.center{text-align:center}
+.narrow{max-width:760px;margin-inline:auto}
+.video{aspect-ratio:16/9;border:4px solid var(--navy);border-radius:20px;background:repeating-linear-gradient(135deg,#1c2f63 0 14px,#142652 14px 28px);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px}
+.video .play{width:72px;height:72px;border-radius:50%;background:var(--red);display:grid;place-items:center;border:3px solid #fff}
+.video .play::after{content:"";border-left:22px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.check li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.check li::before{content:"✓";width:34px;height:34px;border-radius:50%;background:var(--grn);color:#fff;display:grid;place-items:center;font-weight:800}
+.big-wa{font-size:19px;min-height:60px;padding:16px 32px}
+.prog{height:14px;border-radius:99px;background:#24366b;overflow:hidden}
+.prog div{height:100%;background:var(--yel)}
+.levels .card{border-top-width:10px}
+.price{font-family:Anton,sans-serif;font-size:clamp(52px,7vw,72px);line-height:1.05;color:var(--yel)}
+.legaltext h2{font-size:28px;margin:28px 0 10px}
+.legaltext p,.legaltext li{max-width:72ch}
+form{color:var(--navy)}
+.done b{display:block}
+.linkbio{max-width:520px;margin:0 auto;display:grid;gap:14px}
+.linkbio a.btn{width:100%;min-height:60px;font-size:18px}
+.linkbio a.alt{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:4px 4px 0 var(--navy)}
+.avatar{width:120px;height:120px;border-radius:50%;border:4px solid #fff;margin:0 auto;background:repeating-linear-gradient(135deg,#1c2f63 0 10px,#142652 10px 20px);display:grid;place-items:center;font-size:13px;text-align:center;padding:10px}
+
+.pg[hidden]{display:none}
+.switch{position:sticky;top:0;z-index:20;background:var(--yel);border-bottom:2px solid var(--navy)}
+.switch .wrap{padding-block:10px}
+.switch p{margin:0 0 6px;font-weight:700;font-size:14px}
+.switch nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}
+.switch nav a{flex:none;scroll-snap-align:start;min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+.switch nav a[aria-current]{background:var(--navy);color:#fff}
+header{top:var(--swh,0px)}
+</style>
+</head>
+<body>
+<div class="switch"><div class="wrap"><p>Versão de desenvolvimento, com as 7 páginas. Escolha uma:</p><nav aria-label="Páginas do lançamento"><a href="#desafio">1. Inscrição no desafio</a><a href="#obrigado">2. Obrigado</a><a href="#matricula">3. Matrícula</a><a href="#boas-vindas">4. Boas-vindas</a><a href="#encerrado">5. Matrículas encerradas</a><a href="#links">Links da bio</a><a href="#privacidade">Privacidade</a></nav></div></div>
+<div class="pg" id="desafio" data-label="1. Inscrição no desafio">
+
+
+
+<header><div class="wrap">
+<a class="logo" href="#desafio-topo">Inglês <span>Descomplicado</span></a>
+<a class="btn" href="#desafio-inscricao">Quero participar</a>
+</div></header>
+
+<section class="hero band" id="desafio-topo"><div class="wrap">
+<div>
+<span class="pill" style="background:var(--yel);color:var(--navy)">Desafio gratuito e ao vivo · 25 a 29 de janeiro</span>
+<h1><span class="mark">Destrave</span> seu inglês em 5 dias</h1>
+<p class="lead">Já estudou inglês, mas na hora de montar uma frase dá branco? Em cinco aulas ao vivo, às 19h, o Prof. Luigi mostra onde está a sua trava e como começar a falar com segurança no trabalho e em viagens.</p>
+<div class="chips"><span>5 lives de 30 a 40 min</span><span>1 tarefa de áudio por dia</span><span>Grupo no WhatsApp</span></div>
+<a class="btn" href="#desafio-inscricao" style="border:2px solid #fff">Quero participar do desafio</a>
+<p class="small">É gratuito. Você só precisa do seu nome e do WhatsApp.</p>
+</div>
+<div class="photo">
+<span class="tag hand">+23 anos ensinando</span>
+<span class="cap">Foto real do Luigi, com fundo recortado</span>
+<div class="ticket"><b>Seg a sex</b><b style="color:var(--red)">25 a 29 jan</b><small>Às 19h, horário de Brasília</small></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Estudou anos, entende tudo e <span class="mark">trava</span> na hora de falar?</h2>
+<p class="lead" style="margin-bottom:24px">Você não está sozinho. É a queixa mais comum de quem chega até o Luigi, e ela aparece sempre nos mesmos lugares.</p>
+<div class="grid">
+<div class="card scene"><b>Na reunião</b>Você sabe o que quer dizer, mas as palavras não saem a tempo e a conversa segue sem você.</div>
+<div class="card scene"><b>Na entrevista</b>A vaga pedia inglês intermediário. Você tinha, mas na hora de responder, travou.</div>
+<div class="card scene"><b>No aeroporto</b>Uma pergunta simples na imigração e você responde com uma palavra só, torcendo para dar certo.</div>
+</div>
+<div class="fix">
+<p>Isso não é falta de estudo. É falta de prática do jeito certo.</p>
+<div class="hand"><s>I have 30 years.</s><br><em>I'm 30 years old.</em></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0" id="desafio-programacao"><div class="wrap">
+<h2>O que acontece em cada dia</h2>
+<p class="lead" style="margin-bottom:22px">Uma live por dia e, depois dela, uma tarefa de áudio no grupo para você praticar o que viu.</p>
+<div class="days" id="desafio-days"></div>
+</div></section>
+
+<section class="band" style="background:#fff;border-block:2px solid var(--navy)"><div class="wrap">
+<h2>Como participar</h2>
+<div class="grid steps">
+<div class="card step"><span class="num">1</span><b>Faça sua inscrição</b>Nome e WhatsApp, aqui nesta página. Leva menos de um minuto.</div>
+<div class="card step"><span class="num">2</span><b>Entre no grupo</b>Depois do cadastro aparece o link do grupo do desafio no WhatsApp. É lá que chegam os lembretes e os links das lives.</div>
+<div class="card step"><span class="num">3</span><b>Assista e pratique</b>Participe da live do dia e mande seu áudio no grupo com a tarefa.</div>
+</div>
+<div class="info"><span>Onde são as lives: <span class="pend">Instagram, YouTube ou Zoom</span></span><span>As lives ficam gravadas? <span class="pend">confirmar</span></span></div>
+</div></section>
+
+<section class="band"><div class="wrap prof">
+<div class="photo"><span class="tag hand">Prof. Luigi</span><span class="cap">Foto real do Luigi em aula</span></div>
+<div>
+<h2>Quem vai te acompanhar</h2>
+<p class="lead">O Prof. Luigi ensina inglês há mais de 23 anos, sempre para adultos que precisam do idioma no trabalho e em viagens. A aula dele é clara, prática e sem “gramática acadêmica”: você aprende a falar e escrever, não apenas a entender.</p>
+<p class="muted" style="font-size:15px">No Instagram, @cursoinglesdescomplicado. <span class="pend">nome no perfil aparece como Prof. Luiz; confirmar como assinar</span></p>
+<div class="grid method" style="margin-top:20px">
+<div class="card"><span class="n">1</span><b>Base simples</b>A estrutura das frases, para começar a produzir sem travar.</div>
+<div class="card"><span class="n">2</span><b>Inglês em ação</b>Treinos de fala e escrita com situações reais do dia a dia.</div>
+<div class="card"><span class="n">3</span><b>Evolução contínua</b>Do básico ao avançado, com um caminho claro.</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Quem já destravou com o Luigi</h2>
+<p class="pend" style="margin-bottom:18px">depoimentos reais de ex-alunos (nome, foto ou vídeo e resultado concreto). Nenhum texto abaixo é depoimento.</p>
+<div class="grid">
+<div class="card quote"><div class="stars">★★★★★</div><p class="muted">Espaço para o depoimento 1: o antes, o depois e um resultado concreto.</p><div class="who"><i></i><div><b>Nome do aluno</b><div class="muted" style="font-size:14px">Profissão · cidade</div></div></div></div>
+<div class="card quote"><div class="stars">★★★★★</div><p class="muted">Espaço para o depoimento 2, de preferência em vídeo curto.</p><div class="who"><i></i><div><b>Nome do aluno</b><div class="muted" style="font-size:14px">Profissão · cidade</div></div></div></div>
+<div class="card quote"><div class="stars">★★★★★</div><p class="muted">Espaço para o depoimento 3, de alguém que usa o inglês no trabalho.</p><div class="who"><i></i><div><b>Nome do aluno</b><div class="muted" style="font-size:14px">Profissão · cidade</div></div></div></div>
+</div>
+</div></section>
+
+<section class="offer band"><div class="wrap">
+<div>
+<span class="pill" style="background:var(--yel);color:var(--navy)">No último dia do desafio</span>
+<h2 style="margin-top:16px">Abrem as matrículas da turma ao vivo</h2>
+<p class="lead">Na live do dia 5, o Luigi apresenta a turma de Básico 1 do Inglês Descomplicado, que começa em 15 de fevereiro. Quem participou do desafio recebe uma condição especial de lançamento. Quem está na Lista VIP tem 24 horas de prioridade.</p>
+<ul>
+<li>Aulas ao vivo com o Luigi, em turma por nível</li>
+<li>Gravação de todas as aulas <span class="pend">confirmar</span></li>
+<li>Bônus do lançamento <span class="pend">o plano sugere diagnóstico de nível, guia de 300 frases e 1 mês de clube de conversação</span></li>
+</ul>
+<div class="cal">
+<div><small>Matrículas abrem</small><b>29 jan</b></div>
+<div><small>Condição especial até</small><b>4 fev · 23h59</b></div>
+<div><small>Início da turma</small><b>15 fev</b></div>
+</div>
+</div>
+<div class="box">
+<dl>
+<dt>Investimento</dt><dd>R$ 1.182 pelos 6 meses de turma, o equivalente a R$ 197 por mês. <span class="pend">condição especial até 4/fev</span></dd>
+<dt>Parcelamento</dt><dd>Em até 12x no cartão. <span class="pend">valor da parcela pela simulação da Kiwify</span></dd>
+<dt>Vagas</dt><dd>Turma de Básico 1, com vagas limitadas de verdade. Alunos de outros níveis entram na lista da próxima turma do seu nível. <span class="pend">número de vagas</span></dd>
+<dt>Dias e horários das aulas</dt><dd><span class="pend">definir</span></dd>
+<dt>Garantia</dt><dd><span class="pend">o plano sugere: fez a primeira semana e não gostou, devolução de 100%</span></dd>
+</dl>
+<p class="small" style="margin:18px 0 0">Os valores aparecem só no dia 5. Até lá, o foco desta página é a inscrição no desafio.</p>
+</div>
+</div></section>
+
+<section class="band form-band" id="desafio-inscricao"><div class="wrap">
+<div>
+<h2>Garanta seu lugar no desafio</h2>
+<p class="lead">Cinco dias, cinco lives e um grupo para praticar. Faça a inscrição e entre no grupo para receber o link da primeira aula.</p>
+<p class="hand" style="font-size:34px;color:var(--red);line-height:1.15;margin-top:18px">Small phrases, big results!</p>
+</div>
+<form id="desafio-f" novalidate>
+<div class="fields">
+<label for="desafio-nome">Seu nome<input id="desafio-nome" name="nome" autocomplete="name" required></label>
+<label for="desafio-whats">WhatsApp com DDD<input id="desafio-whats" name="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required></label>
+<label for="desafio-email">E-mail <span class="muted" style="font-weight:500">(opcional)</span><input id="desafio-email" name="email" type="email" autocomplete="email"></label>
+<label for="desafio-nivel">Seu nível de inglês hoje
+<select id="desafio-nivel" name="nivel" required>
+<option value="">Escolha uma opção</option>
+<option>Nunca estudei</option><option>Básico: sei pouco ou travei no começo</option><option>Intermediário: me viro, mas travo para falar</option><option>Avançado</option>
+</select></label>
+<label for="desafio-obj">Para que você precisa do inglês?
+<select id="desafio-obj" name="obj" required>
+<option value="">Escolha uma opção</option>
+<option>Trabalho</option><option>Viagem</option><option>Certificação (TOEIC, TOEFL, IELTS)</option><option>Outro</option>
+</select></label>
+<div class="err" id="desafio-err" role="alert"></div>
+<button class="btn" type="submit">Quero participar do desafio</button>
+<p class="legal">Ao enviar, você aceita receber mensagens do desafio pelo WhatsApp. Seus dados são tratados conforme a LGPD. <a href="#privacidade">Política de privacidade</a>.</p>
+</div>
+</form>
+</div></section>
+
+<section class="band"><div class="wrap faq">
+<h2>Perguntas frequentes</h2>
+<div id="desafio-faq"></div>
+</div></section>
+
+<section class="final band"><div class="wrap">
+<h2>Comece 2027 falando inglês</h2>
+<p class="lead" style="margin:0 auto 24px">De 25 a 29 de janeiro, ao vivo e de graça, com o Prof. Luigi.</p>
+<a class="btn" href="#desafio-inscricao">Quero participar do desafio</a>
+</div></section>
+
+<footer><div class="wrap">
+<span>© 2027 Inglês Descomplicado · Prof. Luigi</span>
+<span><a href="#privacidade">Política de privacidade</a></span>
+</div></footer>
+
+<section class="band todo" id="desafio-pendencias"><div class="wrap">
+<h2>Pendências deste rascunho</h2>
+<p class="muted">Esta lista existe só para a revisão e sai da versão publicada.</p>
+<ol>
+<li>Onde as lives do desafio acontecem (sugestão: Instagram Live).</li>
+<li>Se as lives do desafio e as aulas da turma ficam gravadas.</li>
+<li>Nome do professor na página: o site diz Prof. Luigi e o perfil do Instagram diz Prof. Luiz Tricarico.</li>
+<li>Fotos reais do Luigi (hero e “Quem vai te acompanhar”).</li>
+<li>Pelo menos 3 depoimentos reais de ex-alunos, com autorização de uso de imagem (1 já pedido).</li>
+<li>Condição de lançamento até 4/fev e valor da parcela em 12x pela Kiwify.</li>
+<li>Vagas da turma de Básico 1 e dias e horários das aulas.</li>
+<li>Garantia e bônus do lançamento.</li>
+<li>Quantos interessados de intermediário justificam abrir uma segunda turma.</li>
+<li>Link do grupo do WhatsApp, domínio, pixel do Meta e GA4. No rascunho, o formulário não envia nada e só leva para a página de obrigado.</li>
+</ol>
+</div></section>
+
+
+
+</div>
+<div class="pg" id="obrigado" data-label="2. Obrigado" hidden>
+
+
+<header><div class="wrap"><span class="logo">Inglês <span>Descomplicado</span></span></div></header>
+
+<section class="hero band"><div class="wrap">
+<div>
+<span class="pill" style="background:var(--yel);color:var(--navy)">Inscrição recebida</span>
+<h1>Falta só <span class="mark">1 passo</span></h1>
+<p class="lead">Entre agora no grupo do desafio no WhatsApp. É por lá que chegam os links das 5 lives, os lembretes e as tarefas de cada dia. Quem não entra no grupo não recebe o link da primeira aula.</p>
+<a class="btn wa big-wa" href="#obrigado-grupo" style="margin-top:10px"><i></i>Entrar no grupo do desafio</a>
+<p class="small"><span class="pend">link do grupo do WhatsApp</span></p>
+</div>
+<div class="video" style="border-color:#fff">
+<span class="play" aria-hidden="true"></span>
+<b>Vídeo de boas-vindas do Luigi, 30 a 60 segundos</b>
+<span class="pend">gravar o vídeo</span>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Sua agenda do desafio</h2>
+<p class="lead" style="margin-bottom:22px">Cinco lives de 30 a 40 minutos, de segunda a sexta, às 19h (horário de Brasília).</p>
+<div class="grid" id="obrigado-agenda"></div>
+</div></section>
+
+<section class="band" style="background:#fff;border-block:2px solid var(--navy)"><div class="wrap">
+<h2>Enquanto o desafio não começa</h2>
+<ul class="check" style="max-width:780px">
+<li><div><b>Salve o número do Luigi</b> para as mensagens do grupo não caírem como desconhecidas. <span class="pend">número oficial de atendimento</span></div></li>
+<li><div><b>Siga @cursoinglesdescomplicado</b> e ative as notificações dos Stories. A contagem regressiva e a pré-aula saem por lá na semana de 18 a 24 de janeiro.</div></li>
+<li><div><b>Responda a enquete no grupo:</b> qual é a sua maior trava no inglês? O Luigi usa as respostas para montar as aulas.</div></li>
+</ul>
+</div></section>
+
+<section class="band"><div class="wrap narrow center">
+<p class="hand" style="font-size:38px;color:var(--red);line-height:1.15;margin-bottom:6px">See you on Monday!</p>
+<p class="lead" style="margin-inline:auto">Nos vemos na primeira live, segunda-feira, 25 de janeiro.</p>
+<a class="btn wa big-wa" href="#obrigado-grupo" style="margin-top:8px"><i></i>Entrar no grupo do desafio</a>
+</div></section>
+
+<footer><div class="wrap">
+<span>© 2027 Inglês Descomplicado · Prof. Luigi</span>
+<span><a href="#privacidade">Política de privacidade</a></span>
+</div></footer>
+
+<section class="band todo" id="obrigado-pendencias"><div class="wrap">
+<h2>Pendências desta página</h2>
+<p class="muted">Esta lista existe só para a revisão e sai da versão publicada.</p>
+<ol>
+<li>Link do grupo do WhatsApp do desafio (um grupo só de avisos ajuda a não perder mensagens).</li>
+<li>Vídeo de boas-vindas do Luigi, gravado de verdade.</li>
+<li>Número oficial de atendimento no WhatsApp.</li>
+<li>Evento Lead do pixel e do GA4 disparando ao carregar esta página.</li>
+</ol>
+</div></section>
+
+
+
+</div>
+<div class="pg" id="matricula" data-label="3. Matrícula" hidden>
+
+
+<header><div class="wrap">
+<span class="logo">Inglês <span>Descomplicado</span></span>
+<a class="btn" href="#matricula-oferta">Garantir minha vaga</a>
+</div></header>
+
+<section class="hero band"><div class="wrap">
+<div>
+<span class="pill" style="background:var(--yel);color:var(--navy)">Turma Básico 1 · matrículas até 4 de fevereiro, 23h59</span>
+<h1>Destrave o inglês e fale com <span class="mark">confiança</span></h1>
+<p class="lead">Turma ao vivo com o Prof. Luigi, do inglês básico e travado à fluência funcional: falando, escrevendo e usando o inglês no trabalho, em viagens e rumo à certificação. A turma de Básico 1 começa em 15 de fevereiro e dura 6 meses.</p>
+<div class="chips"><span>Aulas ao vivo</span><span>Turma por nível</span><span>Fala + escrita</span><span>Trilha até a certificação</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a class="btn" href="#matricula-oferta" style="border:2px solid #fff">Garantir minha vaga</a>
+<a class="btn wa" href="#matricula-whatsapp"><i></i>Tirar dúvidas no WhatsApp</a>
+</div>
+</div>
+<div class="video" style="border-color:#fff">
+<span class="play" aria-hidden="true"></span>
+<b>Vídeo do Luigi apresentando a turma, 60 a 90 segundos</b>
+<span class="pend">gravar o vídeo</span>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Você entende. Agora é hora de <span class="mark">falar</span></h2>
+<p class="lead">No desafio você viu onde está a trava. Na turma, você treina toda semana, ao vivo, com correção do professor, até a frase sair na hora certa: na reunião, na entrevista e na viagem.</p>
+<div class="grid method" style="margin-top:24px">
+<div class="card"><span class="n">1</span><b>Base simples</b>Você aprende a estrutura das frases e começa a produzir sem travar.</div>
+<div class="card"><span class="n">2</span><b>Inglês em ação</b>Treinos práticos de fala e escrita com situações reais do dia a dia.</div>
+<div class="card"><span class="n">3</span><b>Evolução contínua</b>Do básico ao avançado com um caminho claro, sem excesso e sem confusão.</div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Seu caminho, nível a nível</h2>
+<p class="lead" style="margin-bottom:22px">Esta turma é de Básico 1. Os outros níveis abrem nas próximas turmas, e quem já está neles entra na lista de espera. Se não souber o seu nível, o Luigi indica pelo WhatsApp antes da matrícula.</p>
+<div class="grid levels" id="matricula-levels"></div>
+</div></section>
+
+<section class="band" style="background:#fff;border-block:2px solid var(--navy)"><div class="wrap">
+<h2>O que esperar com estudo regular</h2>
+<p class="lead">Sem promessa de fluência em dias. Uma linha do tempo honesta do que o aluno costuma conseguir.</p>
+<div class="grid" style="margin-top:20px">
+<div class="card"><b style="font-family:Anton,sans-serif;font-size:40px;color:var(--red);display:block;line-height:1">30 dias</b><span class="pend">o que o aluno consegue, nas palavras do Luigi</span></div>
+<div class="card"><b style="font-family:Anton,sans-serif;font-size:40px;color:var(--red);display:block;line-height:1">90 dias</b><span class="pend">o que o aluno consegue, nas palavras do Luigi</span></div>
+<div class="card"><b style="font-family:Anton,sans-serif;font-size:40px;color:var(--red);display:block;line-height:1">180 dias</b><span class="pend">o que o aluno consegue, nas palavras do Luigi</span></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Quem já destravou com o Luigi</h2>
+<p class="pend" style="margin-bottom:18px">6 ou mais depoimentos reais, com nome, foto ou vídeo e resultado concreto. Nenhum texto abaixo é depoimento.</p>
+<div class="grid" id="matricula-quotes"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap prof">
+<div class="video"><span class="play" aria-hidden="true"></span><b>Por dentro do curso: gravação de tela da área do aluno</b><span class="pend">gravar quando a plataforma estiver definida</span></div>
+<div>
+<h2>O que você recebe</h2>
+<ul class="check">
+<li><div><b>Aulas ao vivo com o Luigi,</b> em turma do seu nível. Dias e horários: <span class="pend">definir</span></div></li>
+<li><div><b>Todas as aulas gravadas</b> para rever ou recuperar uma aula perdida. <span class="pend">confirmar</span></div></li>
+<li><div><b>Grupo da turma no WhatsApp</b> para tirar dúvidas e praticar entre as aulas.</div></li>
+<li><div><b>Trilha completa:</b> básico, intermediário, avançado e preparação para certificação.</div></li>
+</ul>
+</div>
+</div></section>
+
+<section class="offer band" id="matricula-oferta"><div class="wrap">
+<div>
+<span class="pill" style="background:var(--yel);color:var(--navy)">Condição de lançamento até 4/fev, 23h59</span>
+<h2 style="margin-top:16px">Turma Básico 1</h2>
+<p class="lead">Seis meses de aulas ao vivo, a partir de 15 de fevereiro. Vagas limitadas de verdade, porque as aulas são ao vivo. Se a turma lotar antes do prazo, as matrículas fecham.</p>
+<div class="cal">
+<div><small>Condição especial até</small><b>4 fev · 23h59</b></div>
+<div><small>Boas-vindas da turma</small><b>13 e 14 fev</b></div>
+<div><small>Primeira aula</small><b>15 fev</b></div>
+</div>
+<div class="box" style="margin-top:18px">
+<dl>
+<dt>Bônus do lançamento</dt><dd><span class="pend">o plano sugere diagnóstico de nível individual com o Luigi, guia de 300 frases para trabalho e viagem e 1 mês no clube de conversação</span></dd>
+<dt>Garantia</dt><dd><span class="pend">o plano sugere: faça a primeira semana, e se não for para você, devolução de 100%</span></dd>
+</dl>
+</div>
+</div>
+<div class="box" style="background:#fff;color:var(--navy);border-color:var(--yel);box-shadow:8px 8px 0 var(--red)">
+<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><span class="price" style="color:var(--navy)">R$ 1.182</span><span style="font-weight:700">pelos 6 meses</span></div>
+<p style="font-weight:700;margin:6px 0 4px">O equivalente a R$ 197 por mês, em até 12x no cartão.</p>
+<p style="margin:0 0 16px"><span class="pend">valor da parcela pela simulação da Kiwify e condição de lançamento até 4/fev</span></p>
+<ul style="margin:0 0 18px;padding-left:20px;line-height:1.75">
+<li>Aulas ao vivo em turma por nível</li>
+<li>Aulas gravadas <span class="pend">confirmar</span></li>
+<li>Grupo da turma no WhatsApp</li>
+<li>Bônus do lançamento <span class="pend">definir</span></li>
+</ul>
+<div style="font-weight:700;font-size:14px;display:flex;justify-content:space-between;margin-bottom:6px"><span>Vagas preenchidas</span><span class="pend">mostrar só com o número real</span></div>
+<div class="prog" style="background:#e4e7f0;margin-bottom:20px"><div style="width:0"></div></div>
+<a class="btn" href="#boas-vindas" style="width:100%">Garantir minha vaga</a>
+<p style="font-size:13px;color:var(--gray);margin:10px 0 0;text-align:center">No rascunho, este botão leva à página de boas-vindas. Na versão final, abre o checkout. Checkout pela Kiwify.</p>
+<a class="btn wa" href="#matricula-whatsapp" id="matricula-whatsapp" style="width:100%;margin-top:14px"><i></i>Prefiro tirar dúvidas no WhatsApp</a>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap faq">
+<h2>Perguntas frequentes</h2>
+<div id="matricula-faq"></div>
+</div></section>
+
+<section class="final band"><div class="wrap">
+<h2>A turma começa em 15 de fevereiro</h2>
+<p class="lead" style="margin:0 auto 24px">A condição de lançamento vale até 4 de fevereiro às 23h59, ou até as vagas acabarem.</p>
+<a class="btn" href="#matricula-oferta">Garantir minha vaga</a>
+</div></section>
+
+<footer><div class="wrap">
+<span>© 2027 Inglês Descomplicado · Prof. Luigi</span>
+<span><a href="#privacidade">Política de privacidade</a></span>
+</div></footer>
+
+<section class="band todo" id="matricula-pendencias"><div class="wrap">
+<h2>Pendências desta página</h2>
+<p class="muted">Esta lista existe só para a revisão e sai da versão publicada.</p>
+<ol>
+<li>Condição de lançamento até 4/fev e valor da parcela em 12x pela Kiwify (juros pagos pelo aluno ou absorvidos).</li>
+<li>Vagas da turma de Básico 1 e dias e horários das aulas.</li>
+<li>Se as aulas ficam gravadas e por quanto tempo o aluno tem acesso.</li>
+<li>Bônus e garantia do lançamento.</li>
+<li>Linha do tempo de 30, 90 e 180 dias, sem prometer fluência.</li>
+<li>Pelo menos 6 depoimentos reais, com autorização de uso de imagem (1 já pedido).</li>
+<li>Vídeo de apresentação da turma e gravação de tela da área do aluno.</li>
+<li>Link do checkout na Kiwify e plataforma das aulas (Zoom ou Meet pagos).</li>
+<li>Link do WhatsApp de atendimento.</li>
+<li>Respostas das perguntas frequentes marcadas como pendentes.</li>
+<li>Eventos ViewContent, InitiateCheckout e Contact (clique no WhatsApp) no pixel e no GA4.</li>
+</ol>
+</div></section>
+
+
+
+</div>
+<div class="pg" id="boas-vindas" data-label="4. Boas-vindas" hidden>
+
+
+<header><div class="wrap"><span class="logo">Inglês <span>Descomplicado</span></span></div></header>
+
+<section class="hero band"><div class="wrap">
+<div>
+<span class="pill" style="background:var(--grn);color:#fff">Matrícula confirmada</span>
+<h1>Bem-vindo à <span class="mark">turma</span></h1>
+<p class="lead">Sua vaga está garantida. A primeira aula ao vivo é na segunda-feira, 15 de fevereiro. Siga os passos abaixo para chegar pronto.</p>
+<a class="btn wa big-wa" href="#boas-vindas-grupo-turma"><i></i>Entrar no grupo da turma</a>
+<p class="small"><span class="pend">link do grupo da turma</span></p>
+</div>
+<div class="video" style="border-color:#fff">
+<span class="play" aria-hidden="true"></span>
+<b>Vídeo do Luigi dando as boas-vindas à turma</b>
+<span class="pend">gravar o vídeo</span>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Seus próximos passos</h2>
+<div class="grid steps" style="margin-top:20px">
+<div class="card step"><span class="num">1</span><b>Entre no grupo da turma</b>Avisos, links das aulas e dúvidas ficam lá. Este grupo é diferente do grupo do desafio.</div>
+<div class="card step"><span class="num">2</span><b>Acesse a área do aluno</b>O acesso chega no e-mail usado na compra. <span class="pend">plataforma das aulas e gravações</span></div>
+<div class="card step"><span class="num">3</span><b>Faça o diagnóstico de nível</b>Para o Luigi confirmar a sua turma. <span class="pend">confirmar se entra como bônus e como agendar</span></div>
+<div class="card step"><span class="num">4</span><b>Esteja na primeira aula</b>Segunda, 15 de fevereiro. Horário: <span class="pend">a definir</span></div>
+</div>
+</div></section>
+
+<section class="band" style="background:#fff;border-block:2px solid var(--navy)"><div class="wrap">
+<h2>Calendário até a primeira aula</h2>
+<div class="cal" style="margin-top:14px">
+<div style="border-color:var(--navy)"><small>Boas-vindas no grupo</small><b>13 e 14 fev</b></div>
+<div style="border-color:var(--navy);background:var(--yel)"><small>Primeira aula ao vivo</small><b>15 fev</b></div>
+</div>
+<p class="muted" style="margin-top:14px">O comprovante de pagamento chega por e-mail, enviado pela plataforma de pagamento.</p>
+</div></section>
+
+<section class="band"><div class="wrap narrow center">
+<p class="hand" style="font-size:40px;color:var(--red);line-height:1.15;margin-bottom:6px">Welcome aboard!</p>
+<p class="lead" style="margin-inline:auto">Alguma dúvida até lá? Fale com a gente no WhatsApp.</p>
+<a class="btn wa" href="#boas-vindas-atendimento"><i></i>Falar no WhatsApp</a>
+<p class="small" style="color:var(--gray)"><span class="pend">número oficial de atendimento</span></p>
+</div></section>
+
+<footer><div class="wrap">
+<span>© 2027 Inglês Descomplicado · Prof. Luigi</span>
+<span><a href="#privacidade">Política de privacidade</a></span>
+</div></footer>
+
+<section class="band todo" id="boas-vindas-pendencias"><div class="wrap">
+<h2>Pendências desta página</h2>
+<p class="muted">Esta lista existe só para a revisão e sai da versão publicada.</p>
+<ol>
+<li>Configurar na plataforma de pagamento para esta página abrir depois da compra aprovada.</li>
+<li>Link do grupo da turma e número oficial de atendimento.</li>
+<li>Plataforma das aulas e como o aluno recebe o acesso.</li>
+<li>Horário da primeira aula e como funciona o diagnóstico de nível.</li>
+<li>Vídeo de boas-vindas do Luigi.</li>
+<li>Evento Purchase com valor no pixel (pela integração da plataforma) e no GA4.</li>
+</ol>
+</div></section>
+
+
+</div>
+<div class="pg" id="encerrado" data-label="5. Matrículas encerradas" hidden>
+
+
+<header><div class="wrap"><span class="logo">Inglês <span>Descomplicado</span></span></div></header>
+
+<section class="hero band"><div class="wrap">
+<div>
+<span class="pill" style="background:var(--yel);color:var(--navy)">Turma Básico 1 de fevereiro</span>
+<h1>As matrículas <span class="mark">fecharam</span></h1>
+<p class="lead">A condição de lançamento terminou em 4 de fevereiro, ou as vagas da turma acabaram antes. Como as aulas são ao vivo, o número de alunos por turma é limitado.</p>
+<p class="lead">A próxima turma abre depois da Páscoa. Entre na lista e receba o aviso antes de todo mundo, com prioridade e condição especial.</p>
+<p class="small"><span class="pend">confirmar data da próxima turma (o plano indica abril)</span></p>
+</div>
+<form id="encerrado-f" novalidate>
+<div class="fields">
+<h3 style="font-size:30px">Lista da próxima turma</h3>
+<label for="encerrado-nome">Seu nome<input id="encerrado-nome" name="nome" autocomplete="name" required></label>
+<label for="encerrado-nivel">Seu nível de inglês hoje<select id="encerrado-nivel" name="nivel"><option value="">Escolha uma opção</option><option>Nunca estudei</option><option>Básico</option><option>Intermediário</option><option>Avançado</option></select></label>
+<label for="encerrado-whats">WhatsApp com DDD<input id="encerrado-whats" name="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required></label>
+<div class="err" id="encerrado-err" role="alert"></div>
+<button class="btn" type="submit">Quero entrar na lista</button>
+<p class="legal">Ao enviar, você aceita receber o aviso da próxima turma pelo WhatsApp. <a href="#privacidade">Política de privacidade</a>.</p>
+</div>
+<div class="done" role="status"><b>Pronto, você está na lista.</b>Rascunho: nada foi enviado. Na versão final, o contato entra na lista da próxima turma.</div>
+</form>
+</div></section>
+
+<section class="band"><div class="wrap narrow center">
+<h2>Enquanto isso, continue praticando</h2>
+<p class="lead" style="margin-inline:auto">O Luigi posta dicas toda semana no Instagram, @cursoinglesdescomplicado.</p>
+<p class="hand" style="font-size:36px;color:var(--red)">Practice makes perfect!</p>
+</div></section>
+
+<footer><div class="wrap">
+<span>© 2027 Inglês Descomplicado · Prof. Luigi</span>
+<span><a href="#privacidade">Política de privacidade</a></span>
+</div></footer>
+
+<section class="band todo" id="encerrado-pendencias"><div class="wrap">
+<h2>Pendências desta página</h2>
+<p class="muted">Esta lista existe só para a revisão e sai da versão publicada.</p>
+<ol>
+<li>Data da próxima turma.</li>
+<li>Para onde vão os contatos da lista (planilha, CRM ou grupo de WhatsApp).</li>
+<li>Trocar o link da página de matrícula por esta a partir de 5 de fevereiro, ou antes se a turma lotar.</li>
+</ol>
+</div></section>
+
+
+
+</div>
+<div class="pg" id="links" data-label="Links da bio" hidden>
+
+
+<section class="hero band" style="min-height:100vh"><div class="wrap" style="display:block">
+<div class="linkbio center">
+<div class="avatar">Foto real do Luigi</div>
+<div>
+<h1 style="font-size:clamp(38px,8vw,52px);margin:0">Prof. Luigi</h1>
+<p class="hand" style="font-size:30px;color:var(--yel);margin:0">Inglês Descomplicado</p>
+<p style="margin:6px 0 0">Destravo seu inglês para trabalho e viagens · 23 anos ensinando adultos</p>
+</div>
+<a class="btn" href="#desafio" style="border:2px solid #fff">Desafio gratuito · 25 a 29 de janeiro</a>
+<a class="btn alt" href="#matricula">Conheça o curso</a>
+<a class="btn wa" href="#links-whatsapp"><i></i>Fale comigo no WhatsApp</a>
+<a class="btn alt" href="#matricula-quotes">Depoimentos de alunos</a>
+<p class="small" style="margin-top:4px">Fora do lançamento, o primeiro botão passa a ser a aula gratuita.</p>
+</div>
+</div></section>
+
+<section class="band todo" id="links-pendencias"><div class="wrap">
+<h2>Pendências desta página</h2>
+<p class="muted">Esta lista existe só para a revisão e sai da versão publicada.</p>
+<ol>
+<li>Nome no topo: Prof. Luigi (site) ou Prof. Luiz Tricarico (Instagram).</li>
+<li>Foto real do Luigi e link do WhatsApp.</li>
+<li>Cada botão com UTM, por exemplo utm_source=instagram e utm_medium=bio.</li>
+<li>Durante as matrículas (29 jan a 4 fev), o primeiro botão aponta para a página de matrícula.</li>
+</ol>
+</div></section>
+
+
+</div>
+<div class="pg" id="privacidade" data-label="Privacidade" hidden>
+
+
+<header><div class="wrap"><a class="logo" href="#desafio">Inglês <span>Descomplicado</span></a></div></header>
+
+<section class="band legaltext"><div class="wrap narrow">
+<h1 style="font-size:clamp(40px,6vw,60px)">Política de privacidade</h1>
+<p class="pend" style="margin:14px 0">modelo inicial; revisar com um advogado antes de publicar</p>
+<p class="muted">Última atualização: <span class="pend">data</span></p>
+
+<h2>Quem cuida dos seus dados</h2>
+<p>Esta política vale para as páginas do Inglês Descomplicado, curso do Prof. Luigi. O responsável pelo tratamento dos dados é <span class="pend">nome ou razão social e CPF ou CNPJ</span>. Para falar sobre os seus dados, escreva para <span class="pend">e-mail de contato</span>.</p>
+
+<h2>Quais dados coletamos</h2>
+<ul>
+<li>Nos formulários: nome, número de WhatsApp, e-mail (quando você informa) e o motivo pelo qual você precisa do inglês.</li>
+<li>Na compra: os dados pedidos pela plataforma de pagamento, que trata o pagamento por conta própria. <span class="pend">nome da plataforma</span></li>
+<li>Na navegação: dados técnicos coletados por cookies e ferramentas de medição, como páginas visitadas, origem da visita e tipo de dispositivo.</li>
+</ul>
+
+<h2>Para que usamos</h2>
+<ul>
+<li>Enviar os links, lembretes e materiais do desafio e das aulas.</li>
+<li>Avisar sobre a abertura de turmas e condições especiais, quando você se inscreve para isso.</li>
+<li>Indicar o nível certo de turma e responder às suas dúvidas.</li>
+<li>Medir o desempenho das páginas e dos anúncios.</li>
+</ul>
+
+<h2>Com quem compartilhamos</h2>
+<p>Só com os serviços necessários para fazer as páginas e o curso funcionarem: hospedagem do site, WhatsApp, plataforma de pagamento, plataforma de aulas e ferramentas de medição como o Meta e o Google. Não vendemos seus dados. <span class="pend">lista final de serviços</span></p>
+
+<h2>Cookies</h2>
+<p>Usamos cookies para o site funcionar e para medir visitas e anúncios. Você pode recusar os cookies de medição no aviso de cookies ou nas configurações do seu navegador. <span class="pend">banner de cookies</span></p>
+
+<h2>Por quanto tempo guardamos</h2>
+<p>Enquanto você estiver na nossa lista ou for aluno, e depois pelo prazo exigido por lei. <span class="pend">prazos definidos</span></p>
+
+<h2>Seus direitos</h2>
+<p>Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode pedir a qualquer momento para ver, corrigir ou apagar seus dados, saber com quem foram compartilhados e deixar de receber mensagens. Basta escrever para o contato acima ou sair do grupo do WhatsApp.</p>
+</div></section>
+
+<footer><div class="wrap">
+<span>© 2027 Inglês Descomplicado · Prof. Luigi</span>
+<span><a href="#desafio">Voltar ao desafio</a></span>
+</div></footer>
+
+<section class="band todo" id="privacidade-pendencias"><div class="wrap">
+<h2>Pendências desta página</h2>
+<p class="muted">Esta lista existe só para a revisão e sai da versão publicada.</p>
+<ol>
+<li>Nome ou razão social, CPF ou CNPJ e e-mail de contato do responsável.</li>
+<li>Lista final dos serviços usados (hospedagem, pagamento, aulas, medição).</li>
+<li>Prazos de guarda dos dados.</li>
+<li>Revisão por um advogado.</li>
+</ol>
+</div></section>
+
+
+</div>
+<script>
+
+{
+const days=[
+["Dia 1","Seg, 25 de janeiro","A trava","Por que você entende inglês e não consegue falar, e qual é o primeiro passo para mudar isso."],
+["Dia 2","Ter, 26 de janeiro","A estrutura","O jeito simples de montar frases em inglês sem traduzir palavra por palavra do português."],
+["Dia 3","Qua, 27 de janeiro","A fala","Treino guiado de pronúncia e resposta rápida, para a frase sair na hora certa."],
+["Dia 4","Qui, 28 de janeiro","Situações reais","Reunião, entrevista, aeroporto e hotel: as frases que resolvem cada cena."],
+["Dia 5","Sex, 29 de janeiro","O seu plano","Como continuar evoluindo depois do desafio. No fim da live, o Luigi abre as matrículas da turma que começa em 15 de fevereiro."]
+];
+document.getElementById('desafio-days').innerHTML=days.map((d,i)=>`<div class="day${i===4?' last':''}"><div><div class="n">${d[0]}</div><div class="d">${d[1]}</div></div><div><h3>${d[2]}</h3><p>${d[3]}</p></div></div>`).join('');
+
+const faq=[
+["O desafio é gratuito mesmo?","Sim. As cinco lives e o grupo do WhatsApp são gratuitos. No último dia, o Luigi apresenta a turma paga, e você decide se quer entrar."],
+["Preciso ter algum nível de inglês?","Não. O desafio é para quem está no básico ou travou nele. Se você já está num nível mais avançado, também aproveita, e avisamos quando abrir a turma do seu nível."],
+["Em que horário são as lives?","Às 19h, horário de Brasília, de segunda a sexta. Cada live tem de 30 a 40 minutos."],
+["Onde as lives acontecem?",'O link de cada live chega no grupo do WhatsApp. <span class="pend">plataforma</span>'],
+["E se eu perder uma live?",'<span class="pend">confirmar se as lives ficam gravadas e por quanto tempo</span>'],
+["Como é a tarefa de cada dia?","Depois de cada live, você grava um áudio curto no grupo praticando o que viu na aula."],
+["Vou receber mensagens demais?","Você recebe os lembretes do desafio e o aviso da abertura da turma. Pode sair do grupo quando quiser."],
+["Quando abre a turma e quanto custa?",'As matrículas abrem no fim da live de 29 de janeiro, com condição especial até 4 de fevereiro às 23h59. A turma de Básico 1 começa em 15 de fevereiro e dura 6 meses, por R$ 1.182, em até 12x no cartão.']
+];
+document.getElementById('desafio-faq').innerHTML=faq.map(q=>`<details><summary>${q[0]}</summary><div>${q[1]}</div></details>`).join('');
+
+const f=document.getElementById('desafio-f'),err=document.getElementById('desafio-err');
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const nome=f.nome,whats=f.whats,obj=f.obj;
+  const digits=whats.value.replace(/\D/g,'');
+  const bad=[];
+  nome.setAttribute('aria-invalid',!nome.value.trim());
+  whats.setAttribute('aria-invalid',digits.length<10||digits.length>11);
+  obj.setAttribute('aria-invalid',!obj.value);
+  const nv=f.nivel;nv.setAttribute('aria-invalid',!nv.value);
+  if(!nv.value)bad.push('o seu nível');
+  if(!nome.value.trim())bad.push('seu nome');
+  if(digits.length<10||digits.length>11)bad.push('um WhatsApp com DDD');
+  if(!obj.value)bad.push('para que você precisa do inglês');
+  if(bad.length){err.textContent='Falta preencher: '+bad.join(', ')+'.';return}
+  err.textContent='';
+  location.hash='obrigado';
+});
+}
+
+
+{
+const d=[["Seg 25/jan","A trava"],["Ter 26/jan","A estrutura"],["Qua 27/jan","A fala"],["Qui 28/jan","Situações reais"],["Sex 29/jan","O seu plano e a abertura da turma"]];
+document.getElementById('obrigado-agenda').innerHTML=d.map((x,i)=>`<div class="card"${i===4?' style="background:var(--navy);color:#fff;box-shadow:6px 6px 0 var(--yel)"':''}><div style="font-family:Anton,sans-serif;font-size:40px;line-height:1;color:${i===4?'var(--yel)':'var(--red)'}">Dia ${i+1}</div><div style="font-weight:700;font-size:14px;opacity:.8">${x[0]}</div><b style="display:block;font-size:19px;margin-top:6px">${x[1]}</b></div>`).join('');
+}
+
+
+{
+const lv=[
+["#1FA971","Básico","Fundação e destravamento",["Verb to be","Present Continuous","Frases rápidas: perguntar, responder, negar"],""],
+["#1F4FD8","Intermediário","Rotina, clareza e comunicação",["Simple Present e Simple Past","Perguntas e negativas com do, does e did","Vocabulário para trabalho e viagens"],"1"],
+["#FFC83D","Avançado","Fluência funcional e refinamento",["Estruturas avançadas, sem complicar","Speaking: reuniões e apresentações","Writing: e-mails e textos com clareza"],""],
+["#0B1B3F","Certificação","Trilha TOEIC, TOEFL e IELTS",["Plano de estudo e rotina","Simulados e mapa de evolução","Estratégia por objetivo"],""]
+];
+document.getElementById('matricula-levels').innerHTML=lv.map(l=>`<div class="card" style="border-top-color:${l[0]};position:relative${l[4]?';box-shadow:6px 6px 0 var(--red)':''}"><span class="pill" style="background:${l[0]};color:${l[0]==='#FFC83D'?'var(--navy)':'#fff'};font-size:13px">${l[1]}</span>${l[4]?'<span class="pill" style="position:absolute;right:14px;top:18px;background:var(--red);color:#fff;font-size:12px;text-transform:uppercase">Mais escolhido</span>':''}<h3 style="margin:12px 0 8px;font-size:22px">${l[2]}</h3><ul style="margin:0;padding-left:18px">${l[3].map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
+
+document.getElementById('matricula-quotes').innerHTML=[1,2,3,4,5,6].map(n=>`<div class="card quote"><div class="stars">★★★★★</div><p class="muted">Espaço para o depoimento ${n}: o antes, o depois e um resultado concreto.</p><div class="who"><i></i><div><b>Nome do aluno</b><div class="muted" style="font-size:14px">Profissão · cidade</div></div></div></div>`).join('');
+
+const P=t=>`<span class="pend">${t}</span>`;
+const faq=[
+["Quanto tempo por dia eu preciso?",P("tempo de estudo recomendado entre as aulas")],
+["Preciso ter algum nível?","Esta turma é de Básico 1, para quem nunca estudou ou travou no começo. Se você já está em outro nível, entre na lista de espera da sua turma. Na dúvida, o Luigi indica o seu nível pelo WhatsApp."],
+["Por quanto tempo tenho acesso?","A turma dura 6 meses, de 15 de fevereiro em diante. "+P("por quanto tempo as gravações ficam disponíveis")],
+["Tem certificado?",P("confirmar se há certificado de conclusão")],
+["Como funcionam as aulas ao vivo?","As aulas são ao vivo, em turma, com o Luigi. "+P("dias, horários, duração e plataforma")],
+["Quais são as formas de pagamento?","Pela Kiwify, no cartão em até 12x. "+P("confirmar Pix e boleto")],
+["Como funciona o suporte?","Você tem o grupo da turma no WhatsApp para dúvidas entre as aulas. "+P("horário de atendimento")],
+["Como peço reembolso?",P("regra da garantia e como pedir; pelo CDC, compras online têm 7 dias de arrependimento")]
+];
+document.getElementById('matricula-faq').innerHTML=faq.map(q=>`<details><summary>${q[0]}</summary><div>${q[1]}</div></details>`).join('');
+}
+
+
+{
+const f=document.getElementById('encerrado-f'),err=document.getElementById('encerrado-err');
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const ok1=!!f.nome.value.trim(),d=f.whats.value.replace(/\D/g,''),ok2=d.length>=10&&d.length<=11;
+  f.nome.setAttribute('aria-invalid',!ok1);f.whats.setAttribute('aria-invalid',!ok2);
+  if(!ok1||!ok2){err.textContent='Falta preencher: '+[!ok1&&'seu nome',!ok2&&'um WhatsApp com DDD'].filter(Boolean).join(', ')+'.';return}
+  err.textContent='';f.classList.add('sent');
+});
+}
+
+{
+const pgs=[...document.querySelectorAll('.pg')],links=[...document.querySelectorAll('.switch nav a')];
+const sw=document.querySelector('.switch');
+const setH=()=>document.documentElement.style.setProperty('--swh',sw.offsetHeight+'px');
+const ro=new ResizeObserver(setH);ro.observe(sw);
+function show(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  let pg=pgs.find(p=>p.id===h),target=null;
+  if(!pg&&h){const el=document.getElementById(h);if(el){pg=el.closest('.pg');target=el}}
+  if(!pg){if(h&&pgs.some(p=>!p.hidden))return;pg=pgs[0]}
+  pgs.forEach(p=>p.hidden=p!==pg);
+  links.forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+pg.id));
+  const cur=links.find(a=>a.hasAttribute('aria-current'));if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});
+  if(target)target.scrollIntoView();else window.scrollTo(0,0);
+}
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
