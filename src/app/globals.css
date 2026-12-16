@@ -71,7 +71,7 @@ h3 {
   font-family: var(--font-anton), Impact, 'Arial Narrow', sans-serif;
   font-weight: 400;
   text-transform: uppercase;
-  line-height: 1.02;
+  line-height: 1.18;
   margin: 0;
 }
 
@@ -93,9 +93,12 @@ p {
 }
 
 .mark {
+  display: inline-block;
   background: var(--yel);
   color: var(--navy);
-  padding: 0 0.14em;
+  padding: 0.04em 0.16em;
+  line-height: 1.04;
+  border-radius: 6px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
@@ -254,7 +257,7 @@ header .btn {
 }
 
 .hero h1 {
-  margin: 18px 0 18px;
+  margin: 22px 0 18px;
 }
 
 .chips {
