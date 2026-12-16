@@ -9,7 +9,7 @@ import { PageEventTrigger } from '@/components/PageEventTrigger';
 import { TestimonialsGrid } from '@/components/TestimonialsGrid';
 import { VideoFrame } from '@/components/VideoFrame';
 import { WhatsappCtaLink } from '@/components/WhatsappCtaLink';
-import { launchConfig } from '@/config/launch';
+import { formatBrl, launchConfig } from '@/config/launch';
 import { buildRouteMetadata } from '@/lib/metadata';
 import { getRuntimeSettings } from '@/lib/runtime-settings';
 
@@ -62,7 +62,7 @@ export default async function MatriculaPage() {
         eventName="ViewContent"
         params={{
           content_name: 'turma_basico_1',
-          value: launchConfig.offer.priceNumeric,
+          value: runtime.offerPriceNumeric,
           currency: 'BRL',
         }}
       />
@@ -391,19 +391,25 @@ export default async function MatriculaPage() {
                 }}
               >
                 <span className="price" style={{ color: 'var(--navy)' }}>
-                  {launchConfig.offer.priceFormatted}
+                  {formatBrl(runtime.offerPriceNumeric)}
                 </span>
                 <span style={{ fontWeight: 700 }}>
                   pelos {launchConfig.offer.durationMonths} meses
                 </span>
               </div>
               <p style={{ fontWeight: 700, margin: '6px 0 4px' }}>
-                O equivalente a {launchConfig.offer.monthlyEquivalent} por mês,
-                em até 12x no cartão.
+                O equivalente a{' '}
+                {formatBrl(
+                  Math.round(
+                    runtime.offerPriceNumeric /
+                      launchConfig.offer.durationMonths
+                  )
+                )}{' '}
+                por mês, em até 12x no cartão.
               </p>
-              {launchConfig.offer.installmentText ? (
+              {runtime.offerInstallmentText ? (
                 <p style={{ margin: '0 0 16px' }}>
-                  {launchConfig.offer.installmentText}
+                  {runtime.offerInstallmentText}
                 </p>
               ) : null}
               <ul
@@ -458,6 +464,7 @@ export default async function MatriculaPage() {
                 isPreLaunch={isPreLaunch}
                 kiwifyCheckoutUrl={runtime.kiwifyCheckoutUrl}
                 supportWhatsapp={runtime.supportWhatsapp}
+                priceNumeric={runtime.offerPriceNumeric}
               />
             </div>
           </div>

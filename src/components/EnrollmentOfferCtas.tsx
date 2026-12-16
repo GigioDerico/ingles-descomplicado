@@ -14,6 +14,7 @@ export interface EnrollmentOfferCtasProps {
   isPreLaunch: boolean;
   kiwifyCheckoutUrl: string;
   supportWhatsapp: string;
+  priceNumeric?: number;
 }
 
 /**
@@ -24,6 +25,7 @@ export function EnrollmentOfferCtas({
   isPreLaunch,
   kiwifyCheckoutUrl,
   supportWhatsapp,
+  priceNumeric = launchConfig.offer.priceNumeric,
 }: EnrollmentOfferCtasProps) {
   const trimmedCheckout = kiwifyCheckoutUrl.trim();
   const trimmedSupport = supportWhatsapp.trim();
@@ -60,7 +62,7 @@ export function EnrollmentOfferCtas({
             style={{ width: '100%' }}
             onClick={() =>
               trackEvent('InitiateCheckout', {
-                value: launchConfig.offer.priceNumeric,
+                value: priceNumeric,
                 currency: 'BRL',
               })
             }

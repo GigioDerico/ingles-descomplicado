@@ -6,7 +6,7 @@ import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { PhotoFrame } from '@/components/PhotoFrame';
 import { TestimonialsGrid } from '@/components/TestimonialsGrid';
-import { launchConfig } from '@/config/launch';
+import { formatBrl, launchConfig } from '@/config/launch';
 import { buildRouteMetadata } from '@/lib/metadata';
 import { getRuntimeSettings } from '@/lib/runtime-settings';
 
@@ -331,15 +331,21 @@ export default async function ChallengePage() {
                 <dl>
                   <dt>Investimento</dt>
                   <dd>
-                    {launchConfig.offer.priceFormatted} pelos{' '}
+                    {formatBrl(runtime.offerPriceNumeric)} pelos{' '}
                     {launchConfig.offer.durationMonths} meses de turma, o
-                    equivalente a {launchConfig.offer.monthlyEquivalent} por
-                    mês.
+                    equivalente a{' '}
+                    {formatBrl(
+                      Math.round(
+                        runtime.offerPriceNumeric /
+                          launchConfig.offer.durationMonths
+                      )
+                    )}{' '}
+                    por mês.
                   </dd>
-                  {launchConfig.offer.installmentText ? (
+                  {runtime.offerInstallmentText ? (
                     <>
                       <dt>Parcelamento</dt>
-                      <dd>{launchConfig.offer.installmentText}</dd>
+                      <dd>{runtime.offerInstallmentText}</dd>
                     </>
                   ) : null}
                   <dt>Vagas</dt>

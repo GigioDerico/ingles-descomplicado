@@ -21,6 +21,12 @@ export const runtimeSettingsSchema = z.object({
   redirectEnrollmentWhenClosed: z.boolean(),
   filledSeats: z.number().int().min(0).nullable(),
   totalSeats: z.number().int().min(1),
+  offerPriceNumeric: z.number().positive(),
+  offerInstallmentText: z
+    .string()
+    .trim()
+    .nullable()
+    .transform((value) => (value && value.length > 0 ? value : null)),
   challengeWhatsappGroup: z.string().trim(),
   cohortWhatsappGroup: z.string().trim(),
   supportWhatsapp: z.string().trim(),

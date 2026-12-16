@@ -7,6 +7,8 @@ export interface RuntimeSettings {
   redirectEnrollmentWhenClosed: boolean;
   filledSeats: number | null;
   totalSeats: number;
+  offerPriceNumeric: number;
+  offerInstallmentText: string | null;
   challengeWhatsappGroup: string;
   cohortWhatsappGroup: string;
   supportWhatsapp: string;
@@ -348,6 +350,13 @@ function parseLaunchPhase(value: string | undefined): LaunchPhase {
 }
 
 /**
+ * Formats an integer BRL amount consistently across server and client renders.
+ */
+export function formatBrl(amount: number): string {
+  return `R$ ${Math.round(amount).toLocaleString('pt-BR')}`;
+}
+
+/**
  * Returns default runtime settings derived from environment variables and launchConfig.
  */
 export function getDefaultRuntimeSettings(): RuntimeSettings {
@@ -358,6 +367,8 @@ export function getDefaultRuntimeSettings(): RuntimeSettings {
     redirectEnrollmentWhenClosed: launchConfig.flags.redirectEnrollmentWhenClosed,
     filledSeats: launchConfig.offer.filledSeats,
     totalSeats: launchConfig.offer.totalSeats,
+    offerPriceNumeric: launchConfig.offer.priceNumeric,
+    offerInstallmentText: launchConfig.offer.installmentText,
     challengeWhatsappGroup: launchConfig.links.challengeWhatsappGroup,
     cohortWhatsappGroup: launchConfig.links.cohortWhatsappGroup,
     supportWhatsapp: launchConfig.links.supportWhatsapp,

@@ -30,7 +30,7 @@ export default async function BoasVindasPage() {
   return (
     <>
       <Suspense fallback={null}>
-        <WelcomePurchaseTracker />
+        <WelcomePurchaseTracker defaultPriceNumeric={runtime.offerPriceNumeric} />
       </Suspense>
       <Header />
 

@@ -162,18 +162,25 @@ function AdminSettingsView({
   const [totalSeatsInput, setTotalSeatsInput] = useState<string>(
     String(initialSettings.totalSeats)
   );
+  const [offerPriceInput, setOfferPriceInput] = useState<string>(
+    String(initialSettings.offerPriceNumeric)
+  );
+  const [offerInstallmentInput, setOfferInstallmentInput] = useState<string>(
+    initialSettings.offerInstallmentText ?? ''
+  );
   const [saveStatus, setSaveStatus] = useState<{
     type: 'success' | 'error';
     message: string;
   } | null>(null);
   const [invalidField, setInvalidField] = useState<
-    'filledSeats' | 'totalSeats' | null
+    'filledSeats' | 'totalSeats' | 'offerPriceNumeric' | null
   >(null);
   const [saving, setSaving] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
   const filledSeatsRef = useRef<HTMLInputElement>(null);
   const totalSeatsRef = useRef<HTMLInputElement>(null);
+  const offerPriceRef = useRef<HTMLInputElement>(null);
   const saveStatusRef = useRef<HTMLDivElement>(null);
   const shouldFocusSaveErrorRef = useRef(false);
 
@@ -227,10 +234,24 @@ function AdminSettingsView({
       return;
     }
 
+    const parsedOfferPrice = Number(offerPriceInput.trim().replace(',', '.'));
+    if (!Number.isFinite(parsedOfferPrice) || parsedOfferPrice <= 0) {
+      shouldFocusSaveErrorRef.current = false;
+      setInvalidField('offerPriceNumeric');
+      setSaveStatus({
+        type: 'error',
+        message: 'Valor da turma deve ser um número maior que zero.',
+      });
+      offerPriceRef.current?.focus();
+      return;
+    }
+
     const payload: RuntimeSettings = {
       ...settings,
       filledSeats: parsedFilled,
       totalSeats: parsedTotal,
+      offerPriceNumeric: Math.round(parsedOfferPrice),
+      offerInstallmentText: offerInstallmentInput.trim() || null,
     };
 
     setSaving(true);
@@ -263,6 +284,8 @@ function AdminSettingsView({
           : ''
       );
       setTotalSeatsInput(String(data.settings.totalSeats));
+      setOfferPriceInput(String(data.settings.offerPriceNumeric));
+      setOfferInstallmentInput(data.settings.offerInstallmentText ?? '');
       shouldFocusSaveErrorRef.current = false;
       setSaveStatus({
         type: 'success',
@@ -453,6 +476,49 @@ function AdminSettingsView({
                     required
                   />
                   <span className={styles.hint}>Mínimo de 1 vaga.</span>
+                </label>
+              </div>
+            </section>
+
+            <section className={styles.section}>
+              <h2 className={styles.sectionTitle}>Valor da turma</h2>
+
+              <div className={styles.twoCols}>
+                <label className={styles.field}>
+                  Valor total (6 meses) em R$
+                  <input
+                    ref={offerPriceRef}
+                    type="number"
+                    min={1}
+                    step={1}
+                    value={offerPriceInput}
+                    onChange={(e) => setOfferPriceInput(e.target.value)}
+                    aria-invalid={
+                      invalidField === 'offerPriceNumeric' ? 'true' : undefined
+                    }
+                    required
+                  />
+                  <span className={styles.hint}>
+                    {Number.isFinite(Number(offerPriceInput)) &&
+                    Number(offerPriceInput) > 0
+                      ? `Equivalente a R$ ${Math.round(
+                          Number(offerPriceInput) / 6
+                        ).toLocaleString('pt-BR')} por mês.`
+                      : 'Informe o valor cheio dos 6 meses (ex: 1182).'}
+                  </span>
+                </label>
+
+                <label className={styles.field}>
+                  Texto de parcelamento (opcional)
+                  <input
+                    type="text"
+                    placeholder="Ex: Em até 12x de R$ 122,25 na Kiwify"
+                    value={offerInstallmentInput}
+                    onChange={(e) => setOfferInstallmentInput(e.target.value)}
+                  />
+                  <span className={styles.hint}>
+                    Deixe vazio para não exibir linha extra de parcelamento.
+                  </span>
                 </label>
               </div>
             </section>
