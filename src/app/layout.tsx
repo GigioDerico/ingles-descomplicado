@@ -65,7 +65,7 @@ export default async function RootLayout({
       lang="pt-BR"
       className={`${anton.variable} ${figtree.variable} ${caveat.variable}`}
     >
-      <body>
+      <body suppressHydrationWarning>
         <ReviewBar show={runtime.showReviewBar} />
         <UtmCapture />
         <AnalyticsProvider />
