@@ -188,7 +188,8 @@ export function ensureAnalyticsQueues(): void {
   }
 
   const ga4Id = process.env.NEXT_PUBLIC_GA4_ID?.trim();
-  if (ga4Id) {
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim();
+  if (ga4Id || gtmId) {
     if (typeof window.gtag !== 'function') {
       window.dataLayer = window.dataLayer || [];
       window.gtag = function gtag() {
@@ -199,7 +200,9 @@ export function ensureAnalyticsQueues(): void {
     }
     if (!window.__idGa4Configured) {
       window.gtag('js', new Date());
-      window.gtag('config', ga4Id);
+      if (ga4Id) {
+        window.gtag('config', ga4Id);
+      }
       window.__idGa4Configured = true;
     }
   }
