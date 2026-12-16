@@ -196,13 +196,19 @@ export async function upsertTwentyLead(
     twentyConfig.enableFormField
   );
 
-  const payload = mapLeadToTwentyPayload(lead, { includeUtmFields, includeFormField });
-
   if (!apiKey) {
     if (process.env.NODE_ENV === 'production') {
       throw new Error('TWENTY_API_KEY is missing in production environment.');
     }
-    console.info('[twenty-client] dry-run mode (TWENTY_API_KEY not configured)', payload);
+    const dryRunPayload = mapLeadToTwentyPayload(lead, {
+      includeUtmFields,
+      includeFormField,
+      forUpdate: false,
+    });
+    console.info(
+      '[twenty-client] dry-run mode (TWENTY_API_KEY not configured)',
+      dryRunPayload
+    );
     return { id: null, action: 'dry-run' };
   }
 
@@ -212,19 +218,29 @@ export async function upsertTwentyLead(
   let action: 'created' | 'updated';
 
   if (existingId) {
+    const updatePayload = mapLeadToTwentyPayload(lead, {
+      includeUtmFields,
+      includeFormField,
+      forUpdate: true,
+    });
     const updateRes = await twentyRequest(
       `${baseUrl}/rest/people/${encodeURIComponent(existingId)}`,
       apiKey,
-      { method: 'PATCH', body: JSON.stringify(payload) },
+      { method: 'PATCH', body: JSON.stringify(updatePayload) },
       fetchImpl
     );
     personId = extractRecordId(updateRes, ['updatePerson', 'person']) ?? existingId;
     action = 'updated';
   } else {
+    const createPayload = mapLeadToTwentyPayload(lead, {
+      includeUtmFields,
+      includeFormField,
+      forUpdate: false,
+    });
     const createRes = await twentyRequest(
       `${baseUrl}/rest/people`,
       apiKey,
-      { method: 'POST', body: JSON.stringify(payload) },
+      { method: 'POST', body: JSON.stringify(createPayload) },
       fetchImpl
     );
     personId = extractRecordId(createRes, ['createPerson', 'person']);

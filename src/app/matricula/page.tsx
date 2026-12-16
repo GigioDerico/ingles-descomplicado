@@ -1,27 +1,25 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import {
-  EnrollmentOfferCtas,
-  WhatsappCtaLink,
-} from '@/components/EnrollmentOfferCtas';
+import { EnrollmentOfferCtas } from '@/components/EnrollmentOfferCtas';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { PageEventTrigger } from '@/components/PageEventTrigger';
 import { TestimonialsGrid } from '@/components/TestimonialsGrid';
 import { VideoFrame } from '@/components/VideoFrame';
+import { WhatsappCtaLink } from '@/components/WhatsappCtaLink';
 import { launchConfig } from '@/config/launch';
+import { buildRouteMetadata } from '@/lib/metadata';
 import { getRuntimeSettings } from '@/lib/runtime-settings';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  title: {
-    absolute: 'Matrícula Turma Básico 1 · Inglês Descomplicado',
-  },
-  description: launchConfig.brand.siteDescription,
-};
+export const metadata: Metadata = buildRouteMetadata({
+  title: 'Matrícula Turma Básico 1 · Inglês Descomplicado',
+  description:
+    'Garanta sua vaga na Turma Básico 1 ao vivo do Inglês Descomplicado com o Prof. Luigi. Aulas ao vivo, grupo da turma no WhatsApp e acompanhamento por nível.',
+});
 
 function computeSeatPercentage(
   filledSeats: number | null,

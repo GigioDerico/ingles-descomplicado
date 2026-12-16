@@ -3,20 +3,19 @@ import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { PageEventTrigger } from '@/components/PageEventTrigger';
 import { VideoFrame } from '@/components/VideoFrame';
+import { WhatsappCtaLink } from '@/components/WhatsappCtaLink';
 import { launchConfig } from '@/config/launch';
+import { buildRouteMetadata } from '@/lib/metadata';
 import { getRuntimeSettings } from '@/lib/runtime-settings';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  title: {
-    absolute: 'Inscrição confirmada · Inglês Descomplicado',
-  },
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+export const metadata: Metadata = buildRouteMetadata({
+  title: 'Inscrição confirmada · Inglês Descomplicado',
+  description:
+    'Confirmação da sua inscrição no Desafio de 5 Dias do Inglês Descomplicado e acesso ao grupo oficial no WhatsApp.',
+  noIndex: true,
+});
 
 function GroupCta({
   groupUrl,
@@ -29,16 +28,13 @@ function GroupCta({
 }) {
   if (groupUrl) {
     return (
-      <a
-        className="btn wa big-wa"
+      <WhatsappCtaLink
         href={groupUrl}
-        target="_blank"
-        rel="noopener noreferrer"
+        label="Entrar no grupo do desafio"
+        contentName="obrigado_grupo_desafio"
+        className="btn wa big-wa"
         style={{ marginTop }}
-      >
-        <i aria-hidden="true" />
-        Entrar no grupo do desafio
-      </a>
+      />
     );
   }
 

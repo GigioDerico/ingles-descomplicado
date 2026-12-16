@@ -66,10 +66,18 @@ function mergeWithDefaults(raw: unknown): RuntimeSettings {
   return merged;
 }
 
-async function readFromUpstash(
-  config: UpstashConfig,
-  fetchImpl: typeof fetch
-): Promise<unknown> {
+/**
+ * Strictly reads and merges runtime settings from Upstash Redis REST, throwing
+ * on missing credentials, non-OK HTTP status, or network/parse failure.
+ */
+export async function readFromUpstashStrict(
+  fetchImpl: typeof fetch = fetch
+): Promise<RuntimeSettings> {
+  const config = getUpstashConfig();
+  if (!config) {
+    throw new Error('Upstash Redis credentials are not configured.');
+  }
+
   const endpoint = `${config.url}/get/${encodeURIComponent(RUNTIME_SETTINGS_KEY)}`;
   const response = await fetchImpl(endpoint, {
     method: 'GET',
@@ -84,13 +92,14 @@ async function readFromUpstash(
   }
 
   const payload = (await response.json()) as { result?: unknown };
+  let raw: unknown = null;
   if (typeof payload.result === 'string' && payload.result.length > 0) {
-    return JSON.parse(payload.result) as unknown;
+    raw = JSON.parse(payload.result) as unknown;
+  } else if (payload.result && typeof payload.result === 'object') {
+    raw = payload.result;
   }
-  if (payload.result && typeof payload.result === 'object') {
-    return payload.result;
-  }
-  return null;
+
+  return mergeWithDefaults(raw);
 }
 
 async function writeToUpstash(
@@ -132,10 +141,8 @@ export async function loadRuntimeSettings(
   fetchImpl: typeof fetch = fetch
 ): Promise<RuntimeSettings> {
   try {
-    const upstash = getUpstashConfig();
-    if (upstash) {
-      const raw = await readFromUpstash(upstash, fetchImpl);
-      return mergeWithDefaults(raw);
+    if (getUpstashConfig()) {
+      return await readFromUpstashStrict(fetchImpl);
     }
 
     if (process.env.NODE_ENV !== 'production') {
@@ -169,7 +176,10 @@ export async function saveRuntimeSettings(
   fetchImpl: typeof fetch = fetch
 ): Promise<RuntimeSettings> {
   const parsedPatch = runtimeSettingsSchema.partial().parse(patch);
-  const current = await loadRuntimeSettings(fetchImpl);
+  const upstash = getUpstashConfig();
+  const current = upstash
+    ? await readFromUpstashStrict(fetchImpl)
+    : await loadRuntimeSettings(fetchImpl);
 
   const merged: RuntimeSettings = { ...current };
   for (const [key, value] of Object.entries(parsedPatch)) {
@@ -178,7 +188,6 @@ export async function saveRuntimeSettings(
     }
   }
 
-  const upstash = getUpstashConfig();
   if (upstash) {
     await writeToUpstash(upstash, merged, fetchImpl);
     return merged;

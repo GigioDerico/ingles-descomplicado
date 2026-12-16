@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { readStoredUtms } from '@/lib/analytics';
 import {
   formatBrPhoneInput,
@@ -36,6 +36,13 @@ export function ChallengeForm({ supportWhatsapp }: ChallengeFormProps) {
   const [isSubmitError, setIsSubmitError] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
+  const nomeRef = useRef<HTMLInputElement>(null);
+  const whatsappRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const nivelRef = useRef<HTMLSelectElement>(null);
+  const objetivoRef = useRef<HTMLSelectElement>(null);
+  const errorRef = useRef<HTMLDivElement>(null);
+
   const trimmedSupport = supportWhatsapp.trim();
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -56,6 +63,20 @@ export function ChallengeForm({ supportWhatsapp }: ChallengeFormProps) {
       setInvalidFields(validation.invalidFields);
       setErrorMessage(validation.errorMessage);
       setIsSubmitError(false);
+
+      const orderedFields: Array<
+        [
+          keyof typeof validation.invalidFields,
+          HTMLInputElement | HTMLSelectElement | null,
+        ]
+      > = [
+        ['nome', nomeRef.current],
+        ['whatsapp', whatsappRef.current],
+        ['email', emailRef.current],
+        ['nivel', nivelRef.current],
+        ['objetivo', objetivoRef.current],
+      ];
+      orderedFields.find(([field]) => validation.invalidFields[field])?.[1]?.focus();
       return;
     }
 
@@ -83,6 +104,7 @@ export function ChallengeForm({ supportWhatsapp }: ChallengeFormProps) {
       setSubmitting(false);
       setErrorMessage(result.error);
       setIsSubmitError(true);
+      errorRef.current?.focus();
       return;
     }
 
@@ -119,6 +141,7 @@ export function ChallengeForm({ supportWhatsapp }: ChallengeFormProps) {
         <label htmlFor="desafio-nome">
           Seu nome
           <input
+            ref={nomeRef}
             id="desafio-nome"
             name="nome"
             autoComplete="name"
@@ -132,6 +155,7 @@ export function ChallengeForm({ supportWhatsapp }: ChallengeFormProps) {
         <label htmlFor="desafio-whats">
           WhatsApp com DDD
           <input
+            ref={whatsappRef}
             id="desafio-whats"
             name="whats"
             type="tel"
@@ -153,6 +177,7 @@ export function ChallengeForm({ supportWhatsapp }: ChallengeFormProps) {
             (opcional)
           </span>
           <input
+            ref={emailRef}
             id="desafio-email"
             name="email"
             type="email"
@@ -166,6 +191,7 @@ export function ChallengeForm({ supportWhatsapp }: ChallengeFormProps) {
         <label htmlFor="desafio-nivel">
           Seu nível de inglês hoje
           <select
+            ref={nivelRef}
             id="desafio-nivel"
             name="nivel"
             required
@@ -188,6 +214,7 @@ export function ChallengeForm({ supportWhatsapp }: ChallengeFormProps) {
         <label htmlFor="desafio-obj">
           Para que você precisa do inglês?
           <select
+            ref={objetivoRef}
             id="desafio-obj"
             name="obj"
             required
@@ -205,7 +232,7 @@ export function ChallengeForm({ supportWhatsapp }: ChallengeFormProps) {
           </select>
         </label>
 
-        <div className="err" id="desafio-err" role="alert">
+        <div className="err" id="desafio-err" role="alert" ref={errorRef} tabIndex={-1}>
           {errorMessage ? (
             <>
               <span>{errorMessage}</span>

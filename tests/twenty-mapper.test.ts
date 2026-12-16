@@ -76,4 +76,50 @@ describe('mapLeadToTwentyPayload', () => {
     expect(note).toContain('11988887777');
     expect(note).toContain('utm_source=google');
   });
+
+  it('matches origem keywords on non-alphanumeric boundaries so digital does not match ig', () => {
+    const digitalPayload = mapLeadToTwentyPayload({
+      formType: 'desafio',
+      nome: 'Marina Costa',
+      whatsapp: '11999998888',
+      utms: { source: 'digital', medium: 'marketing_digital' },
+    });
+    expect(digitalPayload.origem).toBe('SITE_LANDING_PAGE');
+
+    const igStoriesPayload = mapLeadToTwentyPayload({
+      formType: 'desafio',
+      nome: 'Marina Costa',
+      whatsapp: '11999998888',
+      utms: { source: 'ig_stories' },
+    });
+    expect(igStoriesPayload.origem).toBe('INSTAGRAM_DIRETO');
+  });
+
+  it('omits nivelDeIngles and origem on forUpdate when absent on lead', () => {
+    const updateWithoutOptional = mapLeadToTwentyPayload(
+      {
+        formType: 'lista_espera',
+        nome: 'Pedro',
+        whatsapp: '11999998888',
+      },
+      { forUpdate: true }
+    );
+    expect(updateWithoutOptional.nivelDeIngles).toBeUndefined();
+    expect(updateWithoutOptional.origem).toBeUndefined();
+    expect('nivelDeIngles' in updateWithoutOptional).toBe(false);
+    expect('origem' in updateWithoutOptional).toBe(false);
+
+    const updateWithValues = mapLeadToTwentyPayload(
+      {
+        formType: 'desafio',
+        nome: 'Pedro',
+        whatsapp: '11999998888',
+        nivel: 'Básico',
+        utms: { source: 'meta' },
+      },
+      { forUpdate: true }
+    );
+    expect(updateWithValues.nivelDeIngles).toBe('BASICO');
+    expect(updateWithValues.origem).toBe('ANUNCIO_META');
+  });
 });

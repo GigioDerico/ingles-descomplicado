@@ -3,15 +3,16 @@ import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { WaitlistForm } from '@/components/WaitlistForm';
 import { launchConfig } from '@/config/launch';
+import { buildRouteMetadata } from '@/lib/metadata';
 import { getRuntimeSettings } from '@/lib/runtime-settings';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  title: {
-    absolute: 'Matrículas encerradas · Inglês Descomplicado',
-  },
-};
+export const metadata: Metadata = buildRouteMetadata({
+  title: 'Matrículas encerradas · Inglês Descomplicado',
+  description:
+    'As matrículas da Turma Básico 1 estão encerradas. Entre na lista de espera para receber aviso com prioridade quando a próxima turma abrir.',
+});
 
 /**
  * Closed-enrollment waitlist page (`/encerrado`) allowing prospective students

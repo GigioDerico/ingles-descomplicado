@@ -102,6 +102,13 @@ describe('Public pages: /links, /encerrado, /privacidade', () => {
       expect(metadata.title).toEqual({
         absolute: 'Links · Prof. Luigi · Inglês Descomplicado',
       });
+      expect(typeof metadata.description).toBe('string');
+      expect(metadata.openGraph).toEqual({
+        title: 'Links · Prof. Luigi · Inglês Descomplicado',
+        description: metadata.description,
+        type: 'website',
+        locale: 'pt_BR',
+      });
 
       const element = await LinksPage();
       const html = renderToStaticMarkup(element);
@@ -189,6 +196,13 @@ describe('Public pages: /links, /encerrado, /privacidade', () => {
       expect(metadata.title).toEqual({
         absolute: 'Matrículas encerradas · Inglês Descomplicado',
       });
+      expect(typeof metadata.description).toBe('string');
+      expect(metadata.openGraph).toEqual({
+        title: 'Matrículas encerradas · Inglês Descomplicado',
+        description: metadata.description,
+        type: 'website',
+        locale: 'pt_BR',
+      });
 
       const element = await EncerradoPage();
       const html = renderToStaticMarkup(element);
@@ -196,6 +210,7 @@ describe('Public pages: /links, /encerrado, /privacidade', () => {
       expect(html).toContain('Turma Básico 1 de fevereiro');
       expect(html).toContain('As matrículas');
       expect(html).toContain('fecharam');
+      expect(html).toContain('<h2 style="font-size:30px">Lista da próxima turma</h2>');
       expect(html).toContain(launchConfig.dates.nextCohort);
       expect(html).toContain('id="encerrado-f"');
       expect(html).toContain('id="encerrado-err"');
@@ -221,6 +236,13 @@ describe('Public pages: /links, /encerrado, /privacidade', () => {
 
       expect(metadata.title).toEqual({
         absolute: 'Política de Privacidade · Inglês Descomplicado',
+      });
+      expect(typeof metadata.description).toBe('string');
+      expect(metadata.openGraph).toEqual({
+        title: 'Política de Privacidade · Inglês Descomplicado',
+        description: metadata.description,
+        type: 'website',
+        locale: 'pt_BR',
       });
 
       const element = PrivacidadePage();

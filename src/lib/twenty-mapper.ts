@@ -21,9 +21,9 @@ export interface TwentyPersonPayload {
   name: TwentyPersonName;
   phones: TwentyPersonPhones;
   emails?: TwentyPersonEmails;
-  nivelDeIngles: string;
+  nivelDeIngles?: string;
   objetivo?: string[];
-  origem: string;
+  origem?: string;
   campanha: string;
   utmSource?: string;
   utmMedium?: string;
@@ -36,6 +36,7 @@ export interface TwentyPersonPayload {
 export interface MapLeadOptions {
   includeUtmFields?: boolean;
   includeFormField?: boolean;
+  forUpdate?: boolean;
 }
 
 const UTM_KEYS: ReadonlyArray<keyof UtmParams> = [
@@ -72,6 +73,16 @@ function buildPhones(rawPhone: string): TwentyPersonPhones {
   };
 }
 
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function matchesOrigemKeyword(candidate: string, keyword: string): boolean {
+  const escaped = escapeRegExp(keyword.toLowerCase());
+  const pattern = new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`);
+  return pattern.test(candidate);
+}
+
 function resolveOrigem(utms?: UtmParams): string {
   const candidates = [utms?.source, utms?.medium]
     .map((value) => value?.trim().toLowerCase())
@@ -79,7 +90,7 @@ function resolveOrigem(utms?: UtmParams): string {
 
   for (const candidate of candidates) {
     const matched = twentyConfig.origemKeywords.find((rule) =>
-      rule.keywords.some((keyword) => candidate.includes(keyword.toLowerCase()))
+      rule.keywords.some((keyword) => matchesOrigemKeyword(candidate, keyword))
     );
     if (matched) {
       return matched.value;
@@ -118,10 +129,14 @@ export function mapLeadToTwentyPayload(
 ): TwentyPersonPayload {
   const includeUtmFields = options?.includeUtmFields ?? twentyConfig.enableUtmFields;
   const includeFormField = options?.includeFormField ?? twentyConfig.enableFormField;
+  const forUpdate = options?.forUpdate ?? false;
 
   const trimmedEmail = lead.email?.trim();
   const trimmedNivel = lead.nivel?.trim();
   const trimmedObjetivo = lead.objetivo?.trim();
+  const hasOrigemAttribution = Boolean(
+    lead.utms?.source?.trim() || lead.utms?.medium?.trim()
+  );
 
   const mappedNivel =
     (trimmedNivel ? twentyConfig.nivelMap[trimmedNivel] : undefined) ??
@@ -133,10 +148,16 @@ export function mapLeadToTwentyPayload(
   const payload: TwentyPersonPayload = {
     name: splitFullName(lead.nome),
     phones: buildPhones(lead.whatsapp),
-    nivelDeIngles: mappedNivel,
-    origem: resolveOrigem(lead.utms),
     campanha: buildCampanhaSummary(lead.formType, lead.utms),
   };
+
+  if (!forUpdate || trimmedNivel) {
+    payload.nivelDeIngles = mappedNivel;
+  }
+
+  if (!forUpdate || hasOrigemAttribution) {
+    payload.origem = resolveOrigem(lead.utms);
+  }
 
   if (trimmedEmail) {
     payload.emails = {

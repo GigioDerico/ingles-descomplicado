@@ -305,3 +305,44 @@ export function trackWelcomePurchase(
     writeStorageItem('session', guardKey, '1');
   }
 }
+
+/**
+ * Fires `callback` immediately after ensuring analytics queues if consent is
+ * already granted; otherwise subscribes to `CONSENT_CHANGE_EVENT` and fires
+ * once as soon as consent is accepted on the page. Returns a cleanup function.
+ */
+export function runWithAnalyticsConsent(
+  callback: () => void,
+  firedRef?: { current: boolean }
+): () => void {
+  if (firedRef?.current || typeof window === 'undefined') {
+    return () => {};
+  }
+
+  const tryFire = (): boolean => {
+    if (firedRef?.current || !hasAnalyticsConsent()) {
+      return false;
+    }
+    if (firedRef) {
+      firedRef.current = true;
+    }
+    ensureAnalyticsQueues();
+    callback();
+    return true;
+  };
+
+  if (tryFire()) {
+    return () => {};
+  }
+
+  const handleConsentChange = () => {
+    if (tryFire()) {
+      window.removeEventListener(CONSENT_CHANGE_EVENT, handleConsentChange);
+    }
+  };
+
+  window.addEventListener(CONSENT_CHANGE_EVENT, handleConsentChange);
+  return () => {
+    window.removeEventListener(CONSENT_CHANGE_EVENT, handleConsentChange);
+  };
+}

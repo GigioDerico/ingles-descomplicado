@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { readStoredUtms, trackEvent } from '@/lib/analytics';
 import {
   formatBrPhoneInput,
@@ -39,6 +39,10 @@ export function WaitlistForm({ supportWhatsapp }: WaitlistFormProps) {
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
 
+  const nomeRef = useRef<HTMLInputElement>(null);
+  const whatsappRef = useRef<HTMLInputElement>(null);
+  const errorRef = useRef<HTMLDivElement>(null);
+
   const trimmedSupport = supportWhatsapp.trim();
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -52,6 +56,12 @@ export function WaitlistForm({ supportWhatsapp }: WaitlistFormProps) {
       setInvalidFields(validation.invalidFields);
       setErrorMessage(validation.errorMessage);
       setIsSubmitError(false);
+
+      if (validation.invalidFields.nome) {
+        nomeRef.current?.focus();
+      } else if (validation.invalidFields.whatsapp) {
+        whatsappRef.current?.focus();
+      }
       return;
     }
 
@@ -77,6 +87,7 @@ export function WaitlistForm({ supportWhatsapp }: WaitlistFormProps) {
       setSubmitting(false);
       setErrorMessage(result.error);
       setIsSubmitError(true);
+      errorRef.current?.focus();
       return;
     }
 
@@ -93,7 +104,7 @@ export function WaitlistForm({ supportWhatsapp }: WaitlistFormProps) {
       onSubmit={handleSubmit}
     >
       <div className="fields">
-        <h3 style={{ fontSize: 30 }}>Lista da próxima turma</h3>
+        <h2 style={{ fontSize: 30 }}>Lista da próxima turma</h2>
 
         <div
           aria-hidden="true"
@@ -122,6 +133,7 @@ export function WaitlistForm({ supportWhatsapp }: WaitlistFormProps) {
         <label htmlFor="encerrado-nome">
           Seu nome
           <input
+            ref={nomeRef}
             id="encerrado-nome"
             name="nome"
             autoComplete="name"
@@ -152,6 +164,7 @@ export function WaitlistForm({ supportWhatsapp }: WaitlistFormProps) {
         <label htmlFor="encerrado-whats">
           WhatsApp com DDD
           <input
+            ref={whatsappRef}
             id="encerrado-whats"
             name="whats"
             type="tel"
@@ -167,7 +180,7 @@ export function WaitlistForm({ supportWhatsapp }: WaitlistFormProps) {
           />
         </label>
 
-        <div className="err" id="encerrado-err" role="alert">
+        <div className="err" id="encerrado-err" role="alert" ref={errorRef} tabIndex={-1}>
           {errorMessage ? (
             <>
               <span>{errorMessage}</span>

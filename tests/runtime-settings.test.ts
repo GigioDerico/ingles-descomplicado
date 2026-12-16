@@ -5,6 +5,7 @@ import { getDefaultRuntimeSettings } from '@/config/launch';
 import {
   getRuntimeSettings,
   loadRuntimeSettings,
+  readFromUpstashStrict,
   runtimeSettingsSchema,
   saveRuntimeSettings,
 } from '@/lib/runtime-settings';
@@ -138,6 +139,30 @@ describe('runtime-settings', () => {
 
     await expect(loadRuntimeSettings(fetchMock)).resolves.toEqual(
       getDefaultRuntimeSettings()
+    );
+  });
+
+  it('aborts saveRuntimeSettings and does NOT call POST /set when Upstash GET returns HTTP 500', async () => {
+    vi.stubEnv('UPSTASH_REDIS_REST_URL', UPSTASH_URL);
+    vi.stubEnv('UPSTASH_REDIS_REST_TOKEN', UPSTASH_TOKEN);
+
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(new Response('Internal Server Error', { status: 500 }));
+
+    await expect(readFromUpstashStrict(fetchMock)).rejects.toThrow(
+      'Upstash GET failed with status 500'
+    );
+
+    fetchMock.mockClear();
+    await expect(
+      saveRuntimeSettings({ filledSeats: 18 }, fetchMock)
+    ).rejects.toThrow('Upstash GET failed with status 500');
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledWith(
+      `${UPSTASH_URL}/get/${ENCODED_KEY}`,
+      expect.objectContaining({ method: 'GET' })
     );
   });
 

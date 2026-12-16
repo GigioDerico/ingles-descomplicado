@@ -36,6 +36,13 @@ export const metadata: Metadata = {
     template: `%s | ${launchConfig.brand.name}`,
   },
   description: launchConfig.brand.siteDescription,
+  openGraph: {
+    type: 'website',
+    locale: 'pt_BR',
+    siteName: launchConfig.brand.name,
+    title: launchConfig.brand.siteTitle,
+    description: launchConfig.brand.siteDescription,
+  },
 };
 
 async function getSafeRuntimeSettings() {

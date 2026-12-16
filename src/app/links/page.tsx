@@ -1,15 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { launchConfig, type LaunchPhase } from '@/config/launch';
+import { buildRouteMetadata } from '@/lib/metadata';
 import { getRuntimeSettings } from '@/lib/runtime-settings';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  title: {
-    absolute: 'Links · Prof. Luigi · Inglês Descomplicado',
-  },
-};
+export const metadata: Metadata = buildRouteMetadata({
+  title: 'Links · Prof. Luigi · Inglês Descomplicado',
+  description:
+    'Links oficiais do Prof. Luigi e do Inglês Descomplicado: desafio gratuito, matrícula na turma ao vivo, atendimento no WhatsApp e depoimentos.',
+});
 
 interface BioAction {
   href: string;

@@ -195,5 +195,43 @@ describe('upsertTwentyLead', () => {
     expect(body.utmSource).toBe('meta');
     expect(body.utmCampaign).toBe('launch');
     expect(body.formulario).toBe('LISTA_ESPERA');
+    expect(body.nivelDeIngles).toBe('NAO_SABE');
+    expect(body.origem).toBe('ANUNCIO_META');
+  });
+
+  it('preserves existing nivelDeIngles and origem on PATCH when omitted from incoming lead', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            data: { people: [{ id: 'p-existing', phones: { primaryPhoneNumber: '+5511999998888' } }] },
+          }),
+          { status: 200 }
+        )
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({ data: { updatePerson: { id: 'p-existing' } } }),
+          { status: 200 }
+        )
+      );
+
+    const res = await upsertTwentyLead(
+      {
+        formType: 'lista_espera',
+        nome: 'Ana',
+        whatsapp: '11999998888',
+      },
+      fetchMock as unknown as typeof fetch
+    );
+
+    expect(res).toEqual({ id: 'p-existing', action: 'updated' });
+    expect(fetchMock.mock.calls[1][1]?.method).toBe('PATCH');
+    const patchBody = JSON.parse(String(fetchMock.mock.calls[1][1]?.body));
+    expect(patchBody.nivelDeIngles).toBeUndefined();
+    expect(patchBody.origem).toBeUndefined();
+    expect('nivelDeIngles' in patchBody).toBe(false);
+    expect('origem' in patchBody).toBe(false);
   });
 });

@@ -2,12 +2,13 @@ import type { Metadata } from 'next';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { launchConfig } from '@/config/launch';
+import { buildRouteMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: {
-    absolute: 'Política de Privacidade · Inglês Descomplicado',
-  },
-};
+export const metadata: Metadata = buildRouteMetadata({
+  title: 'Política de Privacidade · Inglês Descomplicado',
+  description:
+    'Política de Privacidade e tratamento de dados pessoais do Inglês Descomplicado conforme a LGPD (Lei 13.709/2018).',
+});
 
 /**
  * LGPD privacy policy page (`/privacidade`) interpolating confirmed legal

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { ChallengeForm } from '@/components/ChallengeForm';
 import { FaqAccordion } from '@/components/FaqAccordion';
@@ -6,9 +7,16 @@ import { Header } from '@/components/Header';
 import { PhotoFrame } from '@/components/PhotoFrame';
 import { TestimonialsGrid } from '@/components/TestimonialsGrid';
 import { launchConfig } from '@/config/launch';
+import { buildRouteMetadata } from '@/lib/metadata';
 import { getRuntimeSettings } from '@/lib/runtime-settings';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = buildRouteMetadata({
+  title: launchConfig.brand.siteTitle,
+  description:
+    'Desafio gratuito e ao vivo de 5 dias com o Prof. Luigi para destravar seu inglês no trabalho e em viagens.',
+});
 
 /**
  * Challenge landing page (`/`), dynamically routing visitors when the

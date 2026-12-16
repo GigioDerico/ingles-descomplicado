@@ -138,6 +138,13 @@ describe('Enrollment (/matricula) and Welcome (/boas-vindas) pages', () => {
       expect(metadata.title).toEqual({
         absolute: 'Matrícula Turma Básico 1 · Inglês Descomplicado',
       });
+      expect(typeof metadata.description).toBe('string');
+      expect(metadata.openGraph).toEqual({
+        title: 'Matrícula Turma Básico 1 · Inglês Descomplicado',
+        description: metadata.description,
+        type: 'website',
+        locale: 'pt_BR',
+      });
 
       const element = await MatriculaPage();
       const html = renderToStaticMarkup(element);
@@ -218,6 +225,13 @@ describe('Enrollment (/matricula) and Welcome (/boas-vindas) pages', () => {
         absolute: 'Bem-vindo à turma · Inglês Descomplicado',
       });
       expect(metadata.robots).toEqual({ index: false, follow: false });
+      expect(typeof metadata.description).toBe('string');
+      expect(metadata.openGraph).toEqual({
+        title: 'Bem-vindo à turma · Inglês Descomplicado',
+        description: metadata.description,
+        type: 'website',
+        locale: 'pt_BR',
+      });
 
       const element = await BoasVindasPage();
       const html = renderToStaticMarkup(element);

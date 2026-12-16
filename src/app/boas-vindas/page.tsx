@@ -1,24 +1,22 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { WhatsappCtaLink } from '@/components/EnrollmentOfferCtas';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { VideoFrame } from '@/components/VideoFrame';
 import { WelcomePurchaseTracker } from '@/components/WelcomePurchaseTracker';
+import { WhatsappCtaLink } from '@/components/WhatsappCtaLink';
 import { launchConfig } from '@/config/launch';
+import { buildRouteMetadata } from '@/lib/metadata';
 import { getRuntimeSettings } from '@/lib/runtime-settings';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  title: {
-    absolute: 'Bem-vindo à turma · Inglês Descomplicado',
-  },
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+export const metadata: Metadata = buildRouteMetadata({
+  title: 'Bem-vindo à turma · Inglês Descomplicado',
+  description:
+    'Orientações de boas-vindas para alunos matriculados na Turma Básico 1 do Inglês Descomplicado, acesso ao grupo da turma e calendário.',
+  noIndex: true,
+});
 
 /**
  * Post-purchase onboarding page (`/boas-vindas`) with duplicate-guarded GA4

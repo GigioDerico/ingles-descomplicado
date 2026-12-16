@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useEffect, useRef, useState } from 'react';
 import type { LaunchPhase, RuntimeSettings } from '@/config/launch';
 import styles from './AdminPanel.module.css';
 
@@ -23,12 +23,25 @@ function AdminLoginView({ adminConfigured }: { adminConfigured: boolean }) {
   const [loginError, setLoginError] = useState<string | null>(null);
   const [loggingIn, setLoggingIn] = useState(false);
 
+  const passwordRef = useRef<HTMLInputElement>(null);
+  const loginErrorRef = useRef<HTMLDivElement>(null);
+  const shouldFocusLoginAlertRef = useRef(false);
+
+  useEffect(() => {
+    if (loginError && shouldFocusLoginAlertRef.current) {
+      shouldFocusLoginAlertRef.current = false;
+      loginErrorRef.current?.focus();
+    }
+  }, [loginError]);
+
   async function handleLoginSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setLoginError(null);
 
     if (!password) {
+      shouldFocusLoginAlertRef.current = false;
       setLoginError('Informe a senha de administrador.');
+      passwordRef.current?.focus();
       return;
     }
 
@@ -42,6 +55,7 @@ function AdminLoginView({ adminConfigured }: { adminConfigured: boolean }) {
 
       const data = (await response.json()) as { ok?: boolean; error?: string };
       if (!response.ok || !data.ok) {
+        shouldFocusLoginAlertRef.current = true;
         setLoginError(data.error ?? 'Não foi possível entrar.');
         return;
       }
@@ -49,6 +63,7 @@ function AdminLoginView({ adminConfigured }: { adminConfigured: boolean }) {
       setPassword('');
       router.refresh();
     } catch {
+      shouldFocusLoginAlertRef.current = true;
       setLoginError('Erro de conexão ao autenticar. Tente novamente.');
     } finally {
       setLoggingIn(false);
@@ -84,6 +99,7 @@ function AdminLoginView({ adminConfigured }: { adminConfigured: boolean }) {
               <label className={styles.field}>
                 Senha de acesso
                 <input
+                  ref={passwordRef}
                   type="password"
                   name="password"
                   autoComplete="current-password"
@@ -96,7 +112,12 @@ function AdminLoginView({ adminConfigured }: { adminConfigured: boolean }) {
               </label>
 
               {loginError ? (
-                <div className={styles.alertError} role="alert">
+                <div
+                  ref={loginErrorRef}
+                  className={styles.alertError}
+                  role="alert"
+                  tabIndex={-1}
+                >
                   {loginError}
                 </div>
               ) : null}
@@ -141,6 +162,18 @@ function AdminSettingsView({
   const [saving, setSaving] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
+  const filledSeatsRef = useRef<HTMLInputElement>(null);
+  const totalSeatsRef = useRef<HTMLInputElement>(null);
+  const saveStatusRef = useRef<HTMLDivElement>(null);
+  const shouldFocusSaveErrorRef = useRef(false);
+
+  useEffect(() => {
+    if (saveStatus?.type === 'error' && shouldFocusSaveErrorRef.current) {
+      shouldFocusSaveErrorRef.current = false;
+      saveStatusRef.current?.focus();
+    }
+  }, [saveStatus]);
+
   async function handleLogout() {
     setLoggingOut(true);
     try {
@@ -162,21 +195,25 @@ function AdminSettingsView({
       parsedFilled !== null &&
       (!Number.isInteger(parsedFilled) || parsedFilled < 0)
     ) {
+      shouldFocusSaveErrorRef.current = false;
       setInvalidField('filledSeats');
       setSaveStatus({
         type: 'error',
         message: 'Vagas preenchidas deve ser vazio ou um número inteiro >= 0.',
       });
+      filledSeatsRef.current?.focus();
       return;
     }
 
     const parsedTotal = Number(totalSeatsInput.trim());
     if (!Number.isInteger(parsedTotal) || parsedTotal < 1) {
+      shouldFocusSaveErrorRef.current = false;
       setInvalidField('totalSeats');
       setSaveStatus({
         type: 'error',
         message: 'Total de vagas deve ser um número inteiro >= 1.',
       });
+      totalSeatsRef.current?.focus();
       return;
     }
 
@@ -201,6 +238,7 @@ function AdminSettingsView({
       };
 
       if (!response.ok || !data.ok || !data.settings) {
+        shouldFocusSaveErrorRef.current = true;
         setSaveStatus({
           type: 'error',
           message: data.error ?? 'Não foi possível salvar as configurações.',
@@ -215,12 +253,14 @@ function AdminSettingsView({
           : ''
       );
       setTotalSeatsInput(String(data.settings.totalSeats));
+      shouldFocusSaveErrorRef.current = false;
       setSaveStatus({
         type: 'success',
         message: 'Configurações salvas e páginas públicas revalidadas.',
       });
       router.refresh();
     } catch {
+      shouldFocusSaveErrorRef.current = true;
       setSaveStatus({
         type: 'error',
         message: 'Erro de conexão ao salvar configurações.',
@@ -352,6 +392,7 @@ function AdminSettingsView({
                 <label className={styles.field}>
                   Vagas preenchidas
                   <input
+                    ref={filledSeatsRef}
                     type="number"
                     min={0}
                     step={1}
@@ -370,6 +411,7 @@ function AdminSettingsView({
                 <label className={styles.field}>
                   Total de vagas
                   <input
+                    ref={totalSeatsRef}
                     type="number"
                     min={1}
                     step={1}
@@ -451,12 +493,14 @@ function AdminSettingsView({
 
             {saveStatus ? (
               <div
+                ref={saveStatusRef}
                 className={
                   saveStatus.type === 'success'
                     ? styles.alertSuccess
                     : styles.alertError
                 }
                 role={saveStatus.type === 'error' ? 'alert' : 'status'}
+                tabIndex={saveStatus.type === 'error' ? -1 : undefined}
               >
                 {saveStatus.message}
               </div>

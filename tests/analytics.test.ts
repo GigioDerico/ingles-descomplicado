@@ -7,6 +7,7 @@ import {
   hasAnalyticsConsent,
   persistUtmsFromSearch,
   readStoredUtms,
+  runWithAnalyticsConsent,
   setAnalyticsConsent,
   trackEvent,
   trackWelcomePurchase,
@@ -326,5 +327,109 @@ describe('analytics', () => {
       'Contact',
       { channel: 'whatsapp' },
     ]);
+  });
+
+  it('defers conversion event until consent is accepted on the page and fires once without double-firing', () => {
+    vi.stubEnv('NEXT_PUBLIC_GA4_ID', 'G-TEST12345');
+    vi.stubEnv('NEXT_PUBLIC_META_PIXEL_ID', '123456789');
+
+    const bus = new EventTarget();
+    vi.stubGlobal('window', {
+      localStorage: localStorageMock,
+      sessionStorage: sessionStorageMock,
+      addEventListener: bus.addEventListener.bind(bus),
+      removeEventListener: bus.removeEventListener.bind(bus),
+      dispatchEvent: bus.dispatchEvent.bind(bus),
+    });
+
+    const firedRef = { current: false };
+    const cleanup = runWithAnalyticsConsent(
+      () => trackEvent('Lead', { content_name: 'desafio_5_dias' }),
+      firedRef
+    );
+
+    const win = globalThis.window as Window;
+    expect(firedRef.current).toBe(false);
+    expect(win.dataLayer).toBeUndefined();
+    expect(win.fbq).toBeUndefined();
+
+    // Rejecting consent must not fire the deferred event
+    setAnalyticsConsent('rejected');
+    expect(firedRef.current).toBe(false);
+    expect(win.dataLayer).toBeUndefined();
+
+    // Accepting consent later on the same page immediately initializes queues & fires
+    setAnalyticsConsent('accepted');
+    expect(firedRef.current).toBe(true);
+    expect(win.dataLayer).toHaveLength(3);
+    expect(Array.from(win.dataLayer![2] as ArrayLike<unknown>)).toEqual([
+      'event',
+      'generate_lead',
+      { content_name: 'desafio_5_dias' },
+    ]);
+    expect(win.fbq?.queue).toHaveLength(3);
+    expect(Array.from(win.fbq!.queue![2] as ArrayLike<unknown>)).toEqual([
+      'track',
+      'Lead',
+      { content_name: 'desafio_5_dias' },
+    ]);
+
+    // Subsequent consent events or re-invocations with firedRef.current=true do not double-fire
+    setAnalyticsConsent('accepted');
+    const cleanupSecond = runWithAnalyticsConsent(
+      () => trackEvent('Lead', { content_name: 'desafio_5_dias' }),
+      firedRef
+    );
+    expect(win.dataLayer).toHaveLength(3);
+    expect(win.fbq?.queue).toHaveLength(3);
+
+    cleanup();
+    cleanupSecond();
+  });
+
+  it('defers welcome purchase until consent is accepted and cleans up listener on unmount', () => {
+    vi.stubEnv('NEXT_PUBLIC_GA4_ID', 'G-TEST12345');
+
+    const bus = new EventTarget();
+    vi.stubGlobal('window', {
+      localStorage: localStorageMock,
+      sessionStorage: sessionStorageMock,
+      addEventListener: bus.addEventListener.bind(bus),
+      removeEventListener: bus.removeEventListener.bind(bus),
+      dispatchEvent: bus.dispatchEvent.bind(bus),
+    });
+
+    const firedUnmountedRef = { current: false };
+    const cleanupUnmounted = runWithAnalyticsConsent(
+      () =>
+        trackWelcomePurchase(
+          new URLSearchParams('transaction_id=kw-unmount&value=1182'),
+          1182
+        ),
+      firedUnmountedRef
+    );
+    cleanupUnmounted();
+
+    const firedActiveRef = { current: false };
+    const cleanupActive = runWithAnalyticsConsent(
+      () =>
+        trackWelcomePurchase(
+          new URLSearchParams('transaction_id=kw-defer&value=1182'),
+          1182
+        ),
+      firedActiveRef
+    );
+
+    setAnalyticsConsent('accepted');
+    expect(firedUnmountedRef.current).toBe(false);
+    expect(firedActiveRef.current).toBe(true);
+    expect(
+      sessionStorageMock.getItem(`${PURCHASE_GUARD_PREFIX}kw-unmount`)
+    ).toBeNull();
+    expect(
+      sessionStorageMock.getItem(`${PURCHASE_GUARD_PREFIX}kw-defer`)
+    ).toBe('1');
+
+    cleanupActive();
   });
 });
