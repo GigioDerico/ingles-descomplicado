@@ -214,8 +214,31 @@ export default async function ChallengePage() {
             <div>
               <h2>Quem vai te acompanhar</h2>
               <p className="lead">{launchConfig.teacher.bio}</p>
+              <p style={{ marginTop: 10 }}>{launchConfig.teacher.bioClosing}</p>
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: 8,
+                  margin: '14px 0',
+                }}
+              >
+                {launchConfig.teacher.credentials.map((cred) => (
+                  <span
+                    key={cred}
+                    className="pill"
+                    style={{
+                      background: '#fff',
+                      color: 'var(--navy)',
+                      border: '2px solid var(--navy)',
+                    }}
+                  >
+                    {cred}
+                  </span>
+                ))}
+              </div>
               <p className="muted" style={{ fontSize: 15 }}>
-                No Instagram,{' '}
+                {launchConfig.teacher.fullName} · No Instagram,{' '}
                 <a
                   href={launchConfig.teacher.instagramUrl}
                   target="_blank"

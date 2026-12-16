@@ -66,11 +66,21 @@ export const launchConfig = {
   },
   teacher: {
     name: 'Prof. Luigi',
+    fullName: 'Luiz Tricarico',
     instagram: '@cursoinglesdescomplicado',
     instagramUrl: 'https://instagram.com/cursoinglesdescomplicado',
     experience: '+23 anos ensinando',
-    bio: 'O Prof. Luigi ensina inglês há mais de 23 anos, sempre para adultos que precisam do idioma no trabalho e em viagens. A aula dele é clara, prática e sem “gramática acadêmica”: você aprende a falar e escrever, não apenas a entender.',
-    shortBio: 'Destravo seu inglês para trabalho e viagens · 23 anos ensinando adultos',
+    bio: 'Luiz Tricarico (Prof. Luigi) ensina inglês há mais de 23 anos com uma missão clara: tornar o aprendizado prático, leve e eficiente. Formado pelo CCAA e certificado pelo TOEIC, leva para cada aula experiências reais vividas em viagens por diferentes países — ajudando adultos a usar o inglês com segurança no trabalho, em entrevistas, viagens, certificações, intercâmbio e crescimento pessoal.',
+    bioClosing:
+      'Aprender um novo idioma vai muito além da sala de aula: conecta pessoas, culturas e oportunidades.',
+    credentials: [
+      '+23 anos ensinando',
+      'Formado pelo CCAA',
+      'Certificação TOEIC',
+      'Vivência internacional',
+    ] as readonly string[],
+    shortBio:
+      'Formado pelo CCAA · Certificado TOEIC · +23 anos destravando inglês para trabalho e viagens',
   },
   dates: {
     challengeRange: '25 a 29 de janeiro',
