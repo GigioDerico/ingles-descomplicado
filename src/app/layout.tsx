@@ -1,7 +1,12 @@
 import type { Metadata } from 'next';
 import { Anton, Caveat, Figtree } from 'next/font/google';
 import type { ReactNode } from 'react';
-import { launchConfig } from '@/config/launch';
+import { AnalyticsProvider } from '@/components/AnalyticsProvider';
+import { CookieBanner } from '@/components/CookieBanner';
+import { ReviewBar } from '@/components/ReviewBar';
+import { UtmCapture } from '@/components/UtmCapture';
+import { getDefaultRuntimeSettings, launchConfig } from '@/config/launch';
+import { getRuntimeSettings } from '@/lib/runtime-settings';
 import './globals.css';
 
 const anton = Anton({
@@ -33,17 +38,33 @@ export const metadata: Metadata = {
   description: launchConfig.brand.siteDescription,
 };
 
-export default function RootLayout({
+async function getSafeRuntimeSettings() {
+  try {
+    return await getRuntimeSettings();
+  } catch {
+    return getDefaultRuntimeSettings();
+  }
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: ReactNode;
 }>) {
+  const runtime = await getSafeRuntimeSettings();
+
   return (
     <html
       lang="pt-BR"
       className={`${anton.variable} ${figtree.variable} ${caveat.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <ReviewBar show={runtime.showReviewBar} />
+        <UtmCapture />
+        <AnalyticsProvider />
+        {children}
+        <CookieBanner />
+      </body>
     </html>
   );
 }
