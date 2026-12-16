@@ -23,6 +23,8 @@ declare global {
     _fbq?: FbqFn;
     gtag?: GtagFn;
     dataLayer?: unknown[];
+    __idGa4Configured?: boolean;
+    __idMetaInitialized?: boolean;
   }
 }
 
@@ -176,41 +178,55 @@ export function persistUtmsFromSearch(search: string): UtmParams {
 }
 
 /**
- * Synchronously initializes gtag/fbq queue stubs when analytics consent is
- * granted and tracking IDs are configured, preventing mount-time event drops
- * before <Script strategy="afterInteractive"> executes.
+ * Synchronously initializes gtag/fbq queue stubs and base init/config commands
+ * when analytics consent is granted and tracking IDs are configured, preventing
+ * mount-time event drops or out-of-order commands before external scripts load.
  */
-function ensureAnalyticsQueues(): void {
+export function ensureAnalyticsQueues(): void {
   if (typeof window === 'undefined' || !hasAnalyticsConsent()) {
     return;
   }
 
   const ga4Id = process.env.NEXT_PUBLIC_GA4_ID?.trim();
-  if (ga4Id && typeof window.gtag !== 'function') {
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag() {
-      // gtag.js expects an Arguments object pushed onto window.dataLayer
-      // eslint-disable-next-line prefer-rest-params
-      window.dataLayer?.push(arguments);
-    };
+  if (ga4Id) {
+    if (typeof window.gtag !== 'function') {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag() {
+        // gtag.js expects an Arguments object pushed onto window.dataLayer
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer?.push(arguments);
+      };
+    }
+    if (!window.__idGa4Configured) {
+      window.gtag('js', new Date());
+      window.gtag('config', ga4Id);
+      window.__idGa4Configured = true;
+    }
   }
 
   const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim();
-  if (metaPixelId && typeof window.fbq !== 'function') {
-    const fbqStub: FbqFn = (...args: unknown[]) => {
-      if (fbqStub.callMethod) {
-        fbqStub.callMethod(...args);
-      } else {
-        fbqStub.queue?.push(args);
+  if (metaPixelId) {
+    if (typeof window.fbq !== 'function') {
+      const fbqStub: FbqFn = (...args: unknown[]) => {
+        if (fbqStub.callMethod) {
+          fbqStub.callMethod(...args);
+        } else {
+          fbqStub.queue?.push(args);
+        }
+      };
+      fbqStub.push = fbqStub;
+      fbqStub.loaded = true;
+      fbqStub.version = '2.0';
+      fbqStub.queue = [];
+      window.fbq = fbqStub;
+      if (!window._fbq) {
+        window._fbq = fbqStub;
       }
-    };
-    fbqStub.push = fbqStub;
-    fbqStub.loaded = true;
-    fbqStub.version = '2.0';
-    fbqStub.queue = [];
-    window.fbq = fbqStub;
-    if (!window._fbq) {
-      window._fbq = fbqStub;
+    }
+    if (!window.__idMetaInitialized) {
+      window.fbq('init', metaPixelId);
+      window.fbq('track', 'PageView');
+      window.__idMetaInitialized = true;
     }
   }
 }

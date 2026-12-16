@@ -249,8 +249,15 @@ describe('analytics', () => {
     const win = globalThis.window as Window;
     expect(typeof win.gtag).toBe('function');
     expect(Array.isArray(win.dataLayer)).toBe(true);
-    expect(win.dataLayer).toHaveLength(1);
-    expect(Array.from(win.dataLayer![0] as ArrayLike<unknown>)).toEqual([
+    expect(win.dataLayer).toHaveLength(3);
+
+    const entries = win.dataLayer!.map((entry) =>
+      Array.from(entry as ArrayLike<unknown>)
+    );
+    expect(entries[0]?.[0]).toBe('js');
+    expect(entries[0]?.[1]).toBeInstanceOf(Date);
+    expect(entries[1]).toEqual(['config', 'G-TEST12345']);
+    expect(entries[2]).toEqual([
       'event',
       'purchase',
       {
@@ -265,10 +272,10 @@ describe('analytics', () => {
 
     // Reload with same transaction_id must not queue a duplicate purchase
     trackWelcomePurchase(params, 1182);
-    expect(win.dataLayer).toHaveLength(1);
+    expect(win.dataLayer).toHaveLength(3);
   });
 
-  it('queues trackEvent into fbq and dataLayer stubs when IDs are set before scripts execute', () => {
+  it('queues trackEvent into fbq and dataLayer stubs after init/config when IDs are set before scripts execute', () => {
     vi.stubEnv('NEXT_PUBLIC_GA4_ID', 'G-TEST12345');
     vi.stubEnv('NEXT_PUBLIC_META_PIXEL_ID', '123456789');
     vi.stubGlobal('window', {
@@ -279,21 +286,45 @@ describe('analytics', () => {
     setAnalyticsConsent('accepted');
 
     trackEvent('ViewContent', { content_name: 'Turma Básico 1' });
+    trackEvent('Contact', { channel: 'whatsapp' });
 
     const win = globalThis.window as Window;
     expect(typeof win.gtag).toBe('function');
     expect(typeof win.fbq).toBe('function');
-    expect(win.dataLayer).toHaveLength(1);
-    expect(Array.from(win.dataLayer![0] as ArrayLike<unknown>)).toEqual([
+    expect(win.dataLayer).toHaveLength(4);
+
+    const gaEntries = win.dataLayer!.map((entry) =>
+      Array.from(entry as ArrayLike<unknown>)
+    );
+    expect(gaEntries[0]?.[0]).toBe('js');
+    expect(gaEntries[0]?.[1]).toBeInstanceOf(Date);
+    expect(gaEntries[1]).toEqual(['config', 'G-TEST12345']);
+    expect(gaEntries[2]).toEqual([
       'event',
       'view_item',
       { content_name: 'Turma Básico 1' },
     ]);
-    expect(win.fbq?.queue).toHaveLength(1);
-    expect(Array.from(win.fbq!.queue![0] as ArrayLike<unknown>)).toEqual([
+    expect(gaEntries[3]).toEqual([
+      'event',
+      'contact',
+      { channel: 'whatsapp' },
+    ]);
+
+    expect(win.fbq?.queue).toHaveLength(4);
+    const fbqEntries = win.fbq!.queue!.map((entry) =>
+      Array.from(entry as ArrayLike<unknown>)
+    );
+    expect(fbqEntries[0]).toEqual(['init', '123456789']);
+    expect(fbqEntries[1]).toEqual(['track', 'PageView']);
+    expect(fbqEntries[2]).toEqual([
       'track',
       'ViewContent',
       { content_name: 'Turma Básico 1' },
+    ]);
+    expect(fbqEntries[3]).toEqual([
+      'track',
+      'Contact',
+      { channel: 'whatsapp' },
     ]);
   });
 });
