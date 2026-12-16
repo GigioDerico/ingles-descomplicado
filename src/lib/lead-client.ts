@@ -1,8 +1,11 @@
 import { normalizeBrPhone, type LeadInput } from '@/lib/lead-schema';
 
-export interface ChallengeFieldValues {
+export interface WaitlistFieldValues {
   nome: string;
   whatsapp: string;
+}
+
+export interface ChallengeFieldValues extends WaitlistFieldValues {
   email: string;
   nivel: string;
   objetivo: string;
@@ -50,6 +53,39 @@ export function formatBrPhoneInput(raw: string): string {
   return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
 }
 
+function validateContactFields(fields: WaitlistFieldValues) {
+  const nomeValid = fields.nome.trim().length >= 2;
+  const whatsappDigits = normalizeBrPhone(fields.whatsapp);
+  const whatsappValid = /^\d{10,11}$/.test(whatsappDigits);
+
+  const missing: string[] = [];
+  if (!nomeValid) missing.push('seu nome');
+  if (!whatsappValid) missing.push('um WhatsApp com DDD');
+
+  return { nomeValid, whatsappValid, missing };
+}
+
+/**
+ * Validates required fields of the waitlist signup form (`nome` and `whatsapp`)
+ * and returns per-field invalid flags plus a user-friendly Portuguese message.
+ */
+export function validateWaitlistFields(
+  fields: WaitlistFieldValues
+): ChallengeValidationResult {
+  const { nomeValid, whatsappValid, missing } = validateContactFields(fields);
+
+  return {
+    valid: missing.length === 0,
+    missing,
+    invalidFields: {
+      nome: !nomeValid,
+      whatsapp: !whatsappValid,
+    },
+    errorMessage:
+      missing.length > 0 ? `Falta preencher: ${missing.join(', ')}.` : '',
+  };
+}
+
 /**
  * Validates all fields of the 5-day challenge signup form and returns
  * per-field invalid flags plus a user-friendly Portuguese error message.
@@ -57,17 +93,12 @@ export function formatBrPhoneInput(raw: string): string {
 export function validateChallengeFields(
   fields: ChallengeFieldValues
 ): ChallengeValidationResult {
-  const nomeValid = fields.nome.trim().length >= 2;
-  const whatsappDigits = normalizeBrPhone(fields.whatsapp);
-  const whatsappValid = /^\d{10,11}$/.test(whatsappDigits);
+  const { nomeValid, whatsappValid, missing } = validateContactFields(fields);
   const trimmedEmail = fields.email.trim();
   const emailValid = trimmedEmail.length === 0 || EMAIL_REGEX.test(trimmedEmail);
   const nivelValid = fields.nivel.trim().length > 0;
   const objetivoValid = fields.objetivo.trim().length > 0;
 
-  const missing: string[] = [];
-  if (!nomeValid) missing.push('seu nome');
-  if (!whatsappValid) missing.push('um WhatsApp com DDD');
   if (!nivelValid) missing.push('o seu nível');
   if (!objetivoValid) missing.push('para que você precisa do inglês');
 
