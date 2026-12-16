@@ -214,9 +214,9 @@ export const launchConfig = {
     freeClassUrl: null as string | null,
   },
   media: {
-    teacherHeroPhotoUrl: null as string | null,
-    teacherBioPhotoUrl: null as string | null,
-    teacherAvatarUrl: null as string | null,
+    teacherHeroPhotoUrl: '/images/prof-luigi.jpg' as string | null,
+    teacherBioPhotoUrl: '/images/prof-luigi.jpg' as string | null,
+    teacherAvatarUrl: '/images/prof-luigi.jpg' as string | null,
     welcomeVideoUrl: null as string | null,
     enrollmentVideoUrl: null as string | null,
     studentAreaVideoUrl: null as string | null,
