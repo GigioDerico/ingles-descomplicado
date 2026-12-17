@@ -26,6 +26,16 @@ export function Footer({
         <span>
           <Link href={linkHref}>{linkLabel}</Link>
         </span>
+        <span>
+          Desenvolvido por:{' '}
+          <a
+            href="https://www.arteinovacao.com.br/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Arte &amp; Inovação
+          </a>
+        </span>
       </div>
     </footer>
   );
