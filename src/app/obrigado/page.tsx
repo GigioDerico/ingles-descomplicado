@@ -101,7 +101,7 @@ export default async function ObrigadoPage() {
           <div className="wrap">
             <h2>Sua agenda do desafio</h2>
             <p className="lead" style={{ marginBottom: 22 }}>
-              Cinco lives de 30 a 40 minutos, de segunda a sexta, às 19h
+              Cinco lives de 30 a 40 minutos, de segunda a sexta, às 20h
               (horário de Brasília).
             </p>
             <div className="grid" id="obrigado-agenda">

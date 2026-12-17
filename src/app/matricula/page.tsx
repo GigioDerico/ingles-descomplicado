@@ -7,6 +7,7 @@ import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { PageEventTrigger } from '@/components/PageEventTrigger';
 import { TestimonialsGrid } from '@/components/TestimonialsGrid';
+import { PhotoFrame } from '@/components/PhotoFrame';
 import { VideoFrame } from '@/components/VideoFrame';
 import { WhatsappCtaLink } from '@/components/WhatsappCtaLink';
 import { formatBrl, launchConfig } from '@/config/launch';
@@ -125,10 +126,10 @@ export default async function MatriculaPage() {
               </div>
             </div>
 
-            <VideoFrame
-              url={launchConfig.media.enrollmentVideoUrl}
-              title="Vídeo do Luigi apresentando a turma, 60 a 90 segundos"
-              borderColor="#fff"
+            <PhotoFrame
+              url={launchConfig.media.teacherHeroPhotoUrl}
+              alt={launchConfig.teacher.name}
+              tag={launchConfig.teacher.name}
             />
           </div>
         </section>
@@ -316,6 +317,40 @@ export default async function MatriculaPage() {
                     preparação para certificação.
                   </div>
                 </li>
+                <li>
+                  <div>
+                    <b>Atividades e exercícios semanais</b> para fixar o que
+                    você viu nas aulas.
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <b>CineTeach:</b> aprenda inglês com cinema.
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <b>Livro de Gramática de Inglês da Cambridge</b> (Inglaterra),
+                    o melhor livro de gramática.
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <b>E-book de inglês</b> para viagens, trabalho e entrevistas.
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <b>Comunidade de alunos do Teacher Luigi</b> com cultura,
+                    música e links de conteúdo todos os dias.
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <b>Tutor Digital:</b> IA de conversação de inglês para
+                    praticar a qualquer hora.
+                  </div>
+                </li>
               </ul>
             </div>
           </div>
@@ -390,6 +425,14 @@ export default async function MatriculaPage() {
                   flexWrap: 'wrap',
                 }}
               >
+                <span style={{ width: '100%', fontWeight: 700 }}>
+                  Valor antigo:{' '}
+                  <s style={{ color: 'var(--red)' }}>
+                    {formatBrl(launchConfig.offer.oldMonthlyPrice)}/mês ·{' '}
+                    {formatBrl(launchConfig.offer.oldTotalPrice)} o semestre
+                  </s>
+                </span>
+                <span style={{ fontWeight: 700 }}>A investir:</span>
                 <span className="price" style={{ color: 'var(--navy)' }}>
                   {formatBrl(runtime.offerPriceNumeric)}
                 </span>

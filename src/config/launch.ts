@@ -87,7 +87,7 @@ export const launchConfig = {
   dates: {
     challengeRange: '14 a 18 de dezembro',
     challengeShort: '14 a 18 dez',
-    challengeTime: 'Às 19h, horário de Brasília',
+    challengeTime: 'Às 20h, horário de Brasília',
     challengeWeekdays: 'Seg a sex',
     preLaunchWeek: 'semana de 18 a 24 de janeiro',
     enrollmentOpen: '29 jan',
@@ -215,7 +215,10 @@ export const launchConfig = {
     classSchedule: null as string | null,
     livePlatform: null as string | null,
     bonuses: null as string | null,
-    guarantee: null as string | null,
+    guarantee:
+      'Garantia de aprendizado do Básico 1 do inglês em 6 meses.' as string | null,
+    oldMonthlyPrice: 399,
+    oldTotalPrice: 2394,
     certificate: null as string | null,
     timelineResults: null as TimelineResults | null,
     filledSeats: null as number | null,
@@ -257,7 +260,7 @@ export const launchConfig = {
       {
         question: 'Em que horário são as lives?',
         answer:
-          'Às 19h, horário de Brasília, de segunda a sexta. Cada live tem de 30 a 40 minutos.',
+          'Às 20h, horário de Brasília, de segunda a sexta. Cada live tem de 30 a 40 minutos.',
       },
       {
         question: 'Onde as lives acontecem?',

@@ -55,7 +55,7 @@ export default async function ChallengePage() {
               </h1>
               <p className="lead">
                 Já estudou inglês, mas na hora de montar uma frase dá branco? Em
-                cinco aulas ao vivo, às 19h, o {launchConfig.teacher.name}{' '}
+                cinco aulas ao vivo, às 20h, o {launchConfig.teacher.name}{' '}
                 mostra onde está a sua trava e como começar a falar com
                 segurança no trabalho e em viagens.
               </p>
