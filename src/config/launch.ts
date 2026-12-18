@@ -237,7 +237,7 @@ export const launchConfig = {
     teacherHeroPhotoUrl: '/images/prof-luigi.jpg' as string | null,
     teacherBioPhotoUrl: '/images/prof-luigi.jpg' as string | null,
     teacherAvatarUrl: '/images/prof-luigi.jpg' as string | null,
-    welcomeVideoUrl: null as string | null,
+    welcomeVideoUrl: '/videos/obrigado-boas-vindas.mp4' as string | null,
     enrollmentVideoUrl: null as string | null,
     studentAreaVideoUrl: null as string | null,
     postPurchaseVideoUrl: null as string | null,
