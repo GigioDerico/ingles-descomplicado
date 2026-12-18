@@ -22,7 +22,13 @@ export function Header({
     <header>
       <div className="wrap">
         <Link className="logo" href={logoHref}>
-          Inglês <span>Descomplicado</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/logo-cabecalho.svg"
+            alt="Inglês Descomplicado"
+            height={48}
+            style={{ display: 'block', height: 48, width: 'auto' }}
+          />
         </Link>
         {ctaLabel && ctaHref ? (
           isAnchorOrExternal ? (

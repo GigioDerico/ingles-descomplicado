@@ -6,7 +6,7 @@ import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { PhotoFrame } from '@/components/PhotoFrame';
 import { TestimonialsGrid } from '@/components/TestimonialsGrid';
-import { formatBrl, launchConfig } from '@/config/launch';
+import { applyInstallmentText, formatBrl, launchConfig } from '@/config/launch';
 import { buildRouteMetadata } from '@/lib/metadata';
 import { getRuntimeSettings } from '@/lib/runtime-settings';
 
@@ -433,7 +433,10 @@ export default async function ChallengePage() {
           <div className="wrap faq">
             <h2>Perguntas frequentes</h2>
             <FaqAccordion
-              items={launchConfig.faqs.challenge}
+              items={applyInstallmentText(
+                launchConfig.faqs.challenge,
+                runtime.offerInstallmentText
+              )}
               showPrice={runtime.showPriceOnChallenge}
             />
           </div>

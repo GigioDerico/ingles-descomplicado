@@ -1,0 +1,12 @@
+Logos do Inglês Descomplicado (proposta C, manuscrita)
+
+svg/logo-cabecalho-site.svg        a que está no cabeçalho das páginas, para fundo escuro
+svg/logo-horizontal-fundo-claro.svg  versão horizontal para fundo claro
+svg/logo-horizontal-fundo-escuro.svg versão horizontal para fundo escuro
+svg/logo-avatar.svg                quadrada, para perfil do Instagram e WhatsApp
+png/                               as mesmas em PNG (horizontais 1200x400, avatar 1080x1080)
+favicon/                           ícone da aba do navegador e do celular
+
+No site, prefira os SVG. Para o favicon, no <head> de cada página:
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">

@@ -10,7 +10,7 @@ import { TestimonialsGrid } from '@/components/TestimonialsGrid';
 import { PhotoFrame } from '@/components/PhotoFrame';
 import { VideoFrame } from '@/components/VideoFrame';
 import { WhatsappCtaLink } from '@/components/WhatsappCtaLink';
-import { formatBrl, launchConfig } from '@/config/launch';
+import { applyInstallmentText, formatBrl, launchConfig } from '@/config/launch';
 import { buildRouteMetadata } from '@/lib/metadata';
 import { getRuntimeSettings } from '@/lib/runtime-settings';
 
@@ -448,7 +448,7 @@ export default async function MatriculaPage() {
                       launchConfig.offer.durationMonths
                   )
                 )}{' '}
-                por mês, em até 12x no cartão.
+                por mês.
               </p>
               {runtime.offerInstallmentText ? (
                 <p style={{ margin: '0 0 16px' }}>
@@ -516,7 +516,10 @@ export default async function MatriculaPage() {
         <section className="band">
           <div className="wrap faq">
             <h2>Perguntas frequentes</h2>
-            <FaqAccordion items={launchConfig.faqs.enrollment} />
+            <FaqAccordion items={applyInstallmentText(
+                launchConfig.faqs.enrollment,
+                runtime.offerInstallmentText
+              )} />
           </div>
         </section>
 

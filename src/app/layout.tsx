@@ -36,6 +36,10 @@ export const metadata: Metadata = {
     template: `%s | ${launchConfig.brand.name}`,
   },
   description: launchConfig.brand.siteDescription,
+  icons: {
+    icon: [{ url: '/images/favicon-32.png', sizes: '32x32', type: 'image/png' }],
+    apple: '/images/apple-touch-icon.png',
+  },
   openGraph: {
     type: 'website',
     locale: 'pt_BR',

@@ -209,7 +209,8 @@ export const launchConfig = {
     priceNumeric: 1182,
     priceFormatted: 'R$ 1.182',
     monthlyEquivalent: 'R$ 197',
-    installmentText: null as string | null,
+    installmentText:
+      'Pagamento pela Kiwify: cartão em até 12x (com os juros do parcelamento do cartão).' as string | null,
     paymentMethodsNote: null as string | null,
     recordingPolicy: null as string | null,
     classSchedule: null as string | null,
@@ -229,7 +230,7 @@ export const launchConfig = {
     cohortWhatsappGroup: '',
     supportWhatsapp: '',
     supportWhatsappNumber: null as string | null,
-    kiwifyCheckoutUrl: '',
+    kiwifyCheckoutUrl: 'https://pay.kiwify.com.br/8nQ3Yp9',
     freeClassUrl: null as string | null,
   },
   media: {
@@ -283,7 +284,7 @@ export const launchConfig = {
       {
         question: 'Quando abre a turma e quanto custa?',
         answer:
-          'As matrículas abrem no fim da live de 29 de janeiro, com condição especial até 4 de fevereiro às 23h59. A turma de Básico 1 começa em 15 de fevereiro e dura 6 meses, por R$ 1.182, em até 12x no cartão.',
+          'As matrículas abrem no fim da live de 29 de janeiro, com condição especial até 4 de fevereiro às 23h59. A turma de Básico 1 começa em 15 de fevereiro e dura 6 meses, por R$ 1.182.{{parcelamento}}',
         priceHiddenAnswer:
           'As matrículas abrem no fim da live de 29 de janeiro, com condição especial até 4 de fevereiro às 23h59. Os valores e a condição especial serão apresentados na live do Dia 5.',
       },
@@ -312,7 +313,7 @@ export const launchConfig = {
       },
       {
         question: 'Quais são as formas de pagamento?',
-        answer: 'Pela Kiwify, no cartão em até 12x.',
+        answer: 'Pela Kiwify.{{parcelamento}}',
       },
       {
         question: 'Como funciona o suporte?',
@@ -382,4 +383,27 @@ export function getDefaultRuntimeSettings(): RuntimeSettings {
     kiwifyCheckoutUrl: launchConfig.links.kiwifyCheckoutUrl,
     showReviewBar: process.env.NEXT_PUBLIC_SHOW_REVIEW_BAR === 'true',
   };
+}
+
+/**
+ * Replaces the {{parcelamento}} token in FAQ answers with the installment text
+ * configured in the admin panel (or removes it when empty).
+ */
+export function applyInstallmentText(
+  items: FaqItem[],
+  installmentText: string | null
+): FaqItem[] {
+  const text = installmentText?.trim() ?? '';
+  const replacement = text
+    ? ' ' + (/[.!?]$/.test(text) ? text : text + '.')
+    : '';
+  const apply = (value: string | null | undefined) =>
+    typeof value === 'string'
+      ? value.replace('{{parcelamento}}', () => replacement)
+      : value;
+  return items.map((item) => ({
+    ...item,
+    answer: apply(item.answer) ?? null,
+    priceHiddenAnswer: apply(item.priceHiddenAnswer) ?? undefined,
+  }));
 }
