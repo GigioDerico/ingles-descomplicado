@@ -209,7 +209,7 @@ describe('Public pages: /links, /encerrado, /privacidade', () => {
       const element = await EncerradoPage();
       const html = renderToStaticMarkup(element);
 
-      expect(html).toContain('Turma Básico 1 de fevereiro');
+      expect(html).toContain('Turma Básico 1 de janeiro');
       expect(html).toContain('As matrículas');
       expect(html).toContain('fecharam');
       expect(html).toContain('<h2 style="font-size:30px">Lista da próxima turma</h2>');

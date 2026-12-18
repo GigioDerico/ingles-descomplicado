@@ -241,7 +241,7 @@ describe('Enrollment (/matricula) and Welcome (/boas-vindas) pages', () => {
       expect(html).toContain('Seus próximos passos');
       expect(html).toContain('Calendário até a primeira aula');
       expect(html).toContain('13 e 14 fev');
-      expect(html).toContain('15 fev');
+      expect(html).toContain('11 jan');
       expect(html).toContain('Welcome aboard!');
       expect(html).toContain(
         'O link do grupo da turma será enviado no seu WhatsApp em instantes.'

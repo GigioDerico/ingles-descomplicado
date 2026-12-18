@@ -33,13 +33,13 @@ export default async function EncerradoPage() {
                 className="pill"
                 style={{ background: 'var(--yel)', color: 'var(--navy)' }}
               >
-                {launchConfig.offer.cohortName} de fevereiro
+                {launchConfig.offer.cohortName} de janeiro
               </span>
               <h1>
                 As matrículas <span className="mark">fecharam</span>
               </h1>
               <p className="lead">
-                A condição de lançamento terminou em 4 de fevereiro, ou as vagas
+                A condição de lançamento terminou em 31 de dezembro, ou as vagas
                 da turma acabaram antes. Como as aulas são ao vivo, o número de
                 alunos por turma é limitado.
               </p>

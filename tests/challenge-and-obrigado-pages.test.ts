@@ -177,7 +177,7 @@ describe('Challenge (/) and Thank-you (/obrigado) pages', () => {
 
       expect(html).toContain('Investimento');
       expect(html).toContain(launchConfig.offer.priceFormatted);
-      expect(html).toContain(launchConfig.offer.monthlyEquivalent);
+      expect(html).not.toContain(launchConfig.offer.monthlyEquivalent);
       expect(html).not.toContain(
         'Os valores e a condição especial de lançamento serão revelados na live do dia 5'
       );

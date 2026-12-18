@@ -332,15 +332,7 @@ export default async function ChallengePage() {
                   <dt>Investimento</dt>
                   <dd>
                     {formatBrl(runtime.offerPriceNumeric)} pelos{' '}
-                    {launchConfig.offer.durationMonths} meses de turma, o
-                    equivalente a{' '}
-                    {formatBrl(
-                      Math.round(
-                        runtime.offerPriceNumeric /
-                          launchConfig.offer.durationMonths
-                      )
-                    )}{' '}
-                    por mês.
+                    {launchConfig.offer.durationMonths} meses de turma. Você pode parcelar esse valor em até 12x.
                   </dd>
                   {runtime.offerInstallmentText ? (
                     <>

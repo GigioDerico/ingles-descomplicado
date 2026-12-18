@@ -363,7 +363,7 @@ export default async function MatriculaPage() {
                 className="pill"
                 style={{ background: 'var(--yel)', color: 'var(--navy)' }}
               >
-                Condição de lançamento até 4/fev, 23h59
+                Condição de lançamento até 31/dez, 23h59
               </span>
               <h2 style={{ marginTop: 16 }}>
                 {launchConfig.offer.cohortName}
@@ -441,14 +441,7 @@ export default async function MatriculaPage() {
                 </span>
               </div>
               <p style={{ fontWeight: 700, margin: '6px 0 4px' }}>
-                O equivalente a{' '}
-                {formatBrl(
-                  Math.round(
-                    runtime.offerPriceNumeric /
-                      launchConfig.offer.durationMonths
-                  )
-                )}{' '}
-                por mês.
+                Você pode parcelar esse valor em até 12x.
               </p>
               {runtime.offerInstallmentText ? (
                 <p style={{ margin: '0 0 16px' }}>

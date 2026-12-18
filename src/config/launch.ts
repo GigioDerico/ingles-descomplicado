@@ -92,12 +92,12 @@ export const launchConfig = {
     preLaunchWeek: 'semana de 18 a 24 de janeiro',
     enrollmentOpen: '29 jan',
     enrollmentOpenFull: '29 de janeiro',
-    enrollmentDeadline: '4 fev · 23h59',
-    enrollmentDeadlineFull: '4 de fevereiro, 23h59',
+    enrollmentDeadline: '31 dez · 23h59',
+    enrollmentDeadlineFull: '31 de dezembro, 23h59',
     cohortWelcome: '13 e 14 fev',
-    cohortStart: '15 fev',
-    cohortStartFull: '15 de fevereiro',
-    cohortStartWeekday: 'segunda-feira, 15 de fevereiro',
+    cohortStart: '11 jan',
+    cohortStartFull: '11 de janeiro',
+    cohortStartWeekday: 'segunda-feira, 11 de janeiro',
     nextCohort: 'depois da Páscoa',
   },
   challengeDays: [
@@ -284,9 +284,9 @@ export const launchConfig = {
       {
         question: 'Quando abre a turma e quanto custa?',
         answer:
-          'As matrículas abrem no fim da live de 29 de janeiro, com condição especial até 4 de fevereiro às 23h59. A turma de Básico 1 começa em 15 de fevereiro e dura 6 meses, por R$ 1.182.{{parcelamento}}',
+          'As matrículas abrem no fim da live de 29 de janeiro, com condição especial até 31 de dezembro às 23h59. A turma de Básico 1 começa em 11 de janeiro e dura 6 meses, por R$ 1.182.{{parcelamento}}',
         priceHiddenAnswer:
-          'As matrículas abrem no fim da live de 29 de janeiro, com condição especial até 4 de fevereiro às 23h59. Os valores e a condição especial serão apresentados na live do Dia 5.',
+          'As matrículas abrem no fim da live de 29 de janeiro, com condição especial até 31 de dezembro às 23h59. Os valores e a condição especial serão apresentados na live do Dia 5.',
       },
     ] satisfies FaqItem[],
     enrollment: [
@@ -301,7 +301,7 @@ export const launchConfig = {
       },
       {
         question: 'Por quanto tempo tenho acesso?',
-        answer: 'A turma dura 6 meses, de 15 de fevereiro em diante.',
+        answer: 'A turma dura 6 meses, de 11 de janeiro em diante.',
       },
       {
         question: 'Tem certificado?',
